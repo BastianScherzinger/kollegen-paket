@@ -1,0 +1,299 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="RTC-Service kostenlos anfragen &ndash; Klimatechnik, Elektro, Heizung, Sanit&auml;r und mehr. Schnelle R&uuml;ckmeldung, pers&ouml;nliche Beratung in Wagh&auml;usel.">
+  <title>Kostenlose Anfrage &ndash; RTC-Service | Wagh&auml;usel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3e%3crect width='100' height='100' rx='14' fill='%23C00000'/%3e%3ctext y='.9em' font-size='52' font-family='Arial' font-weight='900' fill='white' x='6'%3eRTC%3c/text%3e%3c/svg%3e">
+  {% include 'components/rw_seo.html' with seo_title="Anfrage stellen - RTC-Service" seo_description="RTC-Service kostenlos anfragen - Klimatechnik, Elektro, Heizung, Sanitaer, Sanierung. Schnelle Rueckmeldung." seo_path="/anfrage/" seo_breadcrumb_name="Anfrage stellen" %}
+  <link rel="stylesheet" href="{% static 'css/rtc.css' %}">
+  <style>
+    .af-wrap{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:start}
+    @media(max-width:900px){.af-wrap{grid-template-columns:1fr}}
+
+    .af-card{background:var(--rtc-bg-card);border:1.5px solid var(--rtc-border);border-radius:16px;padding:40px 36px}
+    @media(max-width:600px){.af-card{padding:28px 20px}}
+
+    .af-card h2{font-family:var(--rtc-font-head);font-weight:800;font-size:1.5rem;color:var(--rtc-text);margin-bottom:6px}
+    .af-card p.sub{color:var(--rtc-text-2);font-size:.88rem;margin-bottom:28px}
+
+    .af-section-label{font-family:var(--rtc-font-head);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--rtc-text-3);margin-bottom:12px;margin-top:24px;display:block}
+
+    .af-leistung-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px}
+    @media(max-width:500px){.af-leistung-grid{grid-template-columns:1fr}}
+    .af-leistung-card{position:relative}
+    .af-leistung-card input[type=radio]{position:absolute;opacity:0;width:0;height:0}
+    .af-leistung-label{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--rtc-border);border-radius:10px;cursor:pointer;transition:all .15s;background:var(--rtc-bg-card)}
+    .af-leistung-label:hover{border-color:var(--rtc-primary);background:rgba(192,0,0,.03)}
+    .af-leistung-card input:checked + .af-leistung-label{border-color:var(--rtc-primary);background:rgba(192,0,0,.06);box-shadow:0 0 0 2px rgba(192,0,0,.15)}
+    .af-leistung-icon{font-size:1.3rem;flex-shrink:0}
+    .af-leistung-name{font-family:var(--rtc-font-head);font-weight:700;font-size:.84rem;color:var(--rtc-text)}
+    .af-leistung-sub{font-size:.75rem;color:var(--rtc-text-3);margin-top:1px}
+
+    .af-input-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media(max-width:500px){.af-input-grid{grid-template-columns:1fr}}
+    .af-input-full{grid-column:1/-1}
+
+    .af-label{display:block;font-size:.82rem;font-weight:600;color:var(--rtc-text);margin-bottom:5px}
+    .af-req{color:var(--rtc-primary)}
+    .af-input,.af-textarea{width:100%;padding:11px 14px;border:1.5px solid var(--rtc-border);border-radius:8px;font-size:.9rem;font-family:var(--rtc-font-body);color:var(--rtc-text);transition:border-color .15s;background:var(--rtc-bg-card-2)}
+    .af-input:focus,.af-textarea:focus{outline:none;border-color:var(--rtc-primary);box-shadow:0 0 0 3px rgba(192,0,0,.1)}
+    .af-input.error{border-color:#e53e3e}
+    .af-textarea{resize:vertical;min-height:90px}
+    .af-error{color:#e53e3e;font-size:.8rem;margin-top:3px}
+
+    .af-submit{
+      width:100%;padding:15px;border-radius:10px;
+      background:linear-gradient(135deg,#C00000 0%,#990000 100%);
+      color:#fff;font-family:var(--rtc-font-head);font-weight:800;font-size:1rem;
+      border:none;cursor:pointer;letter-spacing:.3px;
+      box-shadow:0 4px 16px rgba(192,0,0,.3);
+      transition:all .2s ease;margin-top:8px;
+    }
+    .af-submit:hover{background:linear-gradient(135deg,#990000 0%,#700000 100%);transform:translateY(-1px);box-shadow:0 6px 20px rgba(192,0,0,.35)}
+    .af-submit:active{transform:translateY(0)}
+
+    .af-promise{display:flex;align-items:center;gap:10px;margin-top:16px;padding:12px 16px;background:var(--rtc-bg-2);border-radius:8px;font-size:.84rem;color:var(--rtc-text-2)}
+    .af-promise strong{color:var(--rtc-text)}
+
+    .af-success{background:#f0fdf4;border:1.5px solid #22c55e;border-radius:10px;padding:16px 20px;margin-bottom:24px;display:flex;align-items:center;gap:12px;color:#166534;font-size:.92rem}
+
+    .af-sidebar-card{background:#1A1A1A;border-radius:16px;padding:28px 24px;color:#fff;margin-bottom:16px;text-align:center}
+    .af-sidebar-logo{height:70px;width:auto;max-width:140px;margin:0 auto 16px;display:block;border-radius:8px}
+    .af-sidebar-name{font-family:var(--rtc-font-head);font-weight:800;font-size:1.1rem;color:#fff;margin-bottom:4px}
+    .af-sidebar-sub{font-size:.8rem;color:rgba(255,255,255,.6);margin-bottom:20px}
+    .af-sidebar-divider{border:0;border-top:1px solid rgba(255,255,255,.15);margin:16px 0}
+
+    .af-contact-link{display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,.07);border-radius:10px;text-decoration:none;color:#fff;transition:background .15s;margin-bottom:8px}
+    .af-contact-link:hover{background:rgba(255,255,255,.12);color:#fff}
+    .af-contact-icon{width:36px;height:36px;border-radius:8px;background:var(--rtc-primary);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+    .af-contact-label{font-size:.72rem;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.8px;margin-bottom:1px}
+    .af-contact-val{font-size:.9rem;font-weight:600;color:#fff}
+
+    .af-trust{background:var(--rtc-bg-card);border:1.5px solid var(--rtc-border);border-radius:12px;padding:20px}
+    .af-trust-item{display:flex;align-items:center;gap:10px;font-size:.84rem;color:var(--rtc-text-2);padding:6px 0}
+    .af-trust-item:not(:last-child){border-bottom:1px solid var(--rtc-border)}
+    .af-trust-check{color:var(--rtc-primary);font-weight:900;font-size:.9rem}
+  </style>
+</head>
+<body class="rw-page">
+
+  {% include 'components/rw_nav.html' %}
+
+  <div class="rw-leistungen-hero">
+    <div class="rw-container">
+      <div class="rw-leistungen-hero-inner">
+        <div class="rw-breadcrumb">
+          <a href="/">Startseite</a>
+          <span class="rw-breadcrumb-sep">&rsaquo;</span>
+          <span>Anfrage stellen</span>
+        </div>
+        <div class="rw-section-badge" style="margin-bottom:16px;">Kostenlos &amp; unverbindlich</div>
+        <h1 class="rw-section-title" style="text-align:left;font-size:clamp(2rem,4vw,3rem);margin-bottom:14px;">
+          Kostenlose <em>Anfrage</em>
+        </h1>
+        <p style="font-size:1rem;color:var(--rtc-text-2);max-width:600px;line-height:1.8;">
+          Kurzes Formular ausf&uuml;llen &ndash; unser Team meldet sich schnell bei Ihnen zur&uuml;ck.
+        </p>
+        <div class="rw-promise-strip" style="margin-top:20px;">
+          <span class="rw-promise-badge">&#9201; Antwort in max. 2h</span>
+          <span class="rw-promise-badge">&#128197; Besichtigung kurzfristig</span>
+          <span class="rw-promise-badge green">&#128203; Angebot binnen 24h</span>
+          <span class="rw-promise-badge">&#10003; Festpreisgarantie</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="rw-section" style="background:var(--rtc-bg-2);padding-top:48px;padding-bottom:64px;">
+    <div class="rw-container">
+      <div class="af-wrap">
+
+        <!-- FORM -->
+        <div class="af-card">
+
+          {% if messages %}
+            {% for message in messages %}
+              <div class="af-success">
+                <span>&#10003;</span>
+                <span>{{ message }}</span>
+              </div>
+            {% endfor %}
+          {% endif %}
+
+          <h2>Ihre Anfrage stellen</h2>
+          <p class="sub">Alle mit <span class="af-req">*</span> markierten Felder sind Pflichtfelder.</p>
+
+          <form method="post" novalidate>
+            {% csrf_token %}
+            <div style="display:none;" aria-hidden="true">
+              <input type="text" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <span class="af-section-label">Gew&uuml;nschte Leistung <span class="af-req">*</span></span>
+            {% if form.leistung.errors %}
+              <p class="af-error">{{ form.leistung.errors|join:", " }}</p>
+            {% endif %}
+            <div class="af-leistung-grid">
+
+              <div class="af-leistung-card">
+                <input type="radio" name="leistung" id="l-klima" value="klima" {% if form.leistung.value == 'klima' %}checked{% endif %} required>
+                <label for="l-klima" class="af-leistung-label">
+                  <span class="af-leistung-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="7" width="22" height="10" rx="2.5"/><path d="M5 12h14"/><circle cx="8" cy="12" r=".8" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r=".8" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r=".8" fill="currentColor" stroke="none"/></svg></span>
+                  <div><div class="af-leistung-name">Klimatechnik</div><div class="af-leistung-sub">Installation, Wartung, Reparatur</div></div>
+                </label>
+              </div>
+
+              <div class="af-leistung-card">
+                <input type="radio" name="leistung" id="l-elektro" value="elektro" {% if form.leistung.value == 'elektro' %}checked{% endif %}>
+                <label for="l-elektro" class="af-leistung-label">
+                  <span class="af-leistung-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="9.2" cy="10.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="14.8" cy="10.5" r="1.4" fill="currentColor" stroke="none"/><path d="M9.2 13.5v2M14.8 13.5v2"/><path d="M4 15h16"/></svg></span>
+                  <div><div class="af-leistung-name">Elektrotechnik</div><div class="af-leistung-sub">Installationen, Neubau, Sanierung</div></div>
+                </label>
+              </div>
+
+              <div class="af-leistung-card">
+                <input type="radio" name="leistung" id="l-brandmelde" value="brandmelde" {% if form.leistung.value == 'brandmelde' %}checked{% endif %}>
+                <label for="l-brandmelde" class="af-leistung-label">
+                  <span class="af-leistung-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/><path d="M12 2v2.5"/></svg></span>
+                  <div><div class="af-leistung-name">Brandmelde &amp; Alarm</div><div class="af-leistung-sub">Planung, Installation, Wartung</div></div>
+                </label>
+              </div>
+
+              <div class="af-leistung-card">
+                <input type="radio" name="leistung" id="l-video" value="video" {% if form.leistung.value == 'video' %}checked{% endif %}>
+                <label for="l-video" class="af-leistung-label">
+                  <span class="af-leistung-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="8" width="14" height="8" rx="2"/><path d="M15 10.5l7-3.5v10l-7-3.5"/><circle cx="8" cy="12" r="2"/><circle cx="8" cy="12" r=".7" fill="currentColor" stroke="none"/></svg></span>
+                  <div><div class="af-leistung-name">Video&uuml;berwachung</div><div class="af-leistung-sub">Sicherheitssysteme, Kameras</div></div>
+                </label>
+              </div>
+
+              <div class="af-leistung-card">
+                <input type="radio" name="leistung" id="l-heizung" value="heizung" {% if form.leistung.value == 'heizung' %}checked{% endif %}>
+                <label for="l-heizung" class="af-leistung-label">
+                  <span class="af-leistung-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 13v-2M10 13V9M14 13V9M18 13v-2"/><path d="M5.5 9Q6.5 7.5 5.5 6M14.5 8Q15.5 6 14.5 4.5"/></svg></span>
+                  <div><div class="af-leistung-name">Heizung &amp; Sanit&auml;r</div><div class="af-leistung-sub">Installation, Wartung, Bad</div></div>
+                </label>
+              </div>
+
+              <div class="af-leistung-card">
+                <input type="radio" name="leistung" id="l-sanierung" value="sanierung" {% if form.leistung.value == 'sanierung' %}checked{% endif %}>
+                <label for="l-sanierung" class="af-leistung-label">
+                  <span class="af-leistung-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M9 20v-5h6v5"/></svg></span>
+                  <div><div class="af-leistung-name">Sanierung</div><div class="af-leistung-sub">Renovierung, Modernisierung</div></div>
+                </label>
+              </div>
+
+              <div class="af-leistung-card">
+                <input type="radio" name="leistung" id="l-kaelte" value="kaelte" {% if form.leistung.value == 'kaelte' %}checked{% endif %}>
+                <label for="l-kaelte" class="af-leistung-label">
+                  <span class="af-leistung-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+                  <div><div class="af-leistung-name">K&auml;ltetechnik</div><div class="af-leistung-sub">Gewerbe, Gastronomie</div></div>
+                </label>
+              </div>
+
+              <div class="af-leistung-card">
+                <input type="radio" name="leistung" id="l-sonstiges" value="sonstiges" {% if form.leistung.value == 'sonstiges' %}checked{% endif %}>
+                <label for="l-sonstiges" class="af-leistung-label">
+                  <span class="af-leistung-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><path d="M8 10h8M8 14h5"/></svg></span>
+                  <div><div class="af-leistung-name">Sonstiges</div><div class="af-leistung-sub">Allgemeine Anfrage</div></div>
+                </label>
+              </div>
+
+            </div>
+
+            <span class="af-section-label">Ihre Kontaktdaten</span>
+
+            <div class="af-input-grid">
+              <div>
+                <label for="f-name" class="af-label">Name <span class="af-req">*</span></label>
+                {% if form.name.errors %}<p class="af-error">{{ form.name.errors|join:", " }}</p>{% endif %}
+                <input type="text" id="f-name" name="name" class="af-input{% if form.name.errors %} error{% endif %}" placeholder="Vor- und Nachname" value="{{ form.name.value|default:'' }}" required>
+              </div>
+              <div>
+                <label for="f-email" class="af-label">E-Mail <span class="af-req">*</span></label>
+                {% if form.email.errors %}<p class="af-error">{{ form.email.errors|join:", " }}</p>{% endif %}
+                <input type="email" id="f-email" name="email" class="af-input{% if form.email.errors %} error{% endif %}" placeholder="ihre@email.de" value="{{ form.email.value|default:'' }}" required>
+              </div>
+              <div>
+                <label for="f-telefon" class="af-label">Telefonnummer</label>
+                <input type="tel" id="f-telefon" name="telefon" class="af-input" placeholder="+49 ..." value="{{ form.telefon.value|default:'' }}">
+              </div>
+              <div>
+                <label for="f-adresse" class="af-label">Adresse / Einsatzort</label>
+                <input type="text" id="f-adresse" name="adresse" class="af-input" placeholder="Stra&szlig;e, PLZ, Ort" value="{{ form.adresse.value|default:'' }}">
+              </div>
+              <div class="af-input-full">
+                <label for="f-info" class="af-label">Beschreibung &amp; Wunschtermin (optional)</label>
+                <textarea id="f-info" name="zusatz_info" class="af-textarea" placeholder="z.B. Art der Anlage, Gr&ouml;&szlig;e des Objekts, gew&uuml;nschter Termin ...">{{ form.zusatz_info.value|default:'' }}</textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="af-submit">
+              Anfrage jetzt absenden &rarr;
+            </button>
+
+            <div class="af-promise">
+              <span style="font-size:1.1rem;">&#9201;</span>
+              <span>Sie erhalten <strong>in maximal 2 Stunden</strong> eine R&uuml;ckmeldung von unserem Team.</span>
+            </div>
+
+            <p style="font-size:.75rem;color:var(--rtc-text-3);text-align:center;margin-top:14px;">
+              Mit dem Absenden stimmen Sie zu, dass wir Sie bez&uuml;glich Ihrer Anfrage kontaktieren d&uuml;rfen.
+              <a href="/datenschutz/" style="color:var(--rtc-text-3);text-decoration:underline;">Datenschutz</a>
+            </p>
+          </form>
+        </div>
+
+        <!-- SIDEBAR -->
+        <div>
+          <div class="af-sidebar-card">
+            <img src="{% static 'images/rtc_logo.jpg' %}" alt="RTC-Service Logo" class="af-sidebar-logo">
+            <div class="af-sidebar-name">RTC-Service</div>
+            <div class="af-sidebar-sub">Technik &middot; Installation &middot; Modernisierung</div>
+            <hr class="af-sidebar-divider">
+            <a href="tel:+491727528254" class="af-contact-link">
+              <div class="af-contact-icon">&#128222;</div>
+              <div>
+                <div class="af-contact-label">Anrufen</div>
+                <div class="af-contact-val">0172 7528254</div>
+              </div>
+            </a>
+            <a href="mailto:info@rtc-service.com" class="af-contact-link">
+              <div class="af-contact-icon">&#9993;</div>
+              <div>
+                <div class="af-contact-label">E-Mail</div>
+                <div class="af-contact-val">info@rtc-service.com</div>
+              </div>
+            </a>
+            <div class="af-contact-link" style="cursor:default;">
+              <div class="af-contact-icon">&#128205;</div>
+              <div>
+                <div class="af-contact-label">Adresse</div>
+                <div class="af-contact-val">Veilchenstra&szlig;e 22<br>68753 Wagh&auml;usel</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="af-trust">
+            <div class="af-trust-item"><span class="af-trust-check">&#10003;</span> Kostenlose Beratung</div>
+            <div class="af-trust-item"><span class="af-trust-check">&#10003;</span> Schnelle R&uuml;ckmeldung</div>
+            <div class="af-trust-item"><span class="af-trust-check">&#10003;</span> Kein Callcenter</div>
+            <div class="af-trust-item"><span class="af-trust-check">&#10003;</span> Versicherter Fachbetrieb</div>
+            <div class="af-trust-item"><span class="af-trust-check">&#10003;</span> F&uuml;r Privat &amp; Gewerbe</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  {% include 'components/rw_footer.html' %}
+  {% include 'components/rw_js.html' %}
+
+</body>
+</html>

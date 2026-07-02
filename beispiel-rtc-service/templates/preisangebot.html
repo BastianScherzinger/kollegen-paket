@@ -1,0 +1,746 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="RTC-Service Sofort-Angebot – Mehrere Leistungen kombinieren, Richtpreis sofort berechnen.">
+  <title>Sofort-Angebot – RTC-Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3e%3crect width='100' height='100' rx='14' fill='%23C00000'/%3e%3ctext y='.9em' font-size='52' font-family='Arial' font-weight='900' fill='white' x='6'%3eRTC%3c/text%3e%3c/svg%3e">
+  {% include 'components/rw_seo.html' with seo_title="Sofort-Angebot - RTC-Service" seo_description="Mehrere Leistungen kombinieren und Richtpreis sofort berechnen - Klimatechnik, PV, Elektro, Heizung und mehr." seo_path="/preisangebot/" seo_breadcrumb_name="Sofort-Angebot" %}
+  <meta name="csrftoken" content="{{ csrf_token }}">
+  <link rel="stylesheet" href="{% static 'css/rtc.css' %}">
+  <style>
+    body.rc-body{background:var(--rtc-bg)}
+
+    /* ── Hero ─────────────────────────────────── */
+    .rc-hero{background:linear-gradient(150deg,#1a1a1a 0%,#3a0000 100%);padding:52px 0 36px;text-align:center}
+    .rc-hero h1{font-family:var(--rtc-font-head);font-weight:900;font-size:clamp(1.6rem,4vw,2.4rem);color:#fff;margin-bottom:8px}
+    .rc-hero h1 span{color:#ff5555}
+    .rc-hero p{color:rgba(255,255,255,.6);font-size:.9rem;margin:0 auto;max-width:480px}
+
+    /* ── Progress ─────────────────────────────── */
+    .rc-prog{background:var(--rtc-bg-2);border-bottom:1px solid var(--rtc-border);position:sticky;top:72px;z-index:200}
+    .rc-prog-inner{max-width:720px;margin:0 auto;display:flex;padding:14px 16px;gap:6px}
+    .rc-pstep{flex:1;text-align:center}
+    .rc-pbar{height:4px;border-radius:2px;background:#333;transition:background .3s;margin-bottom:6px}
+    .rc-pstep.active .rc-pbar,.rc-pstep.done .rc-pbar{background:#C00000}
+    .rc-plabel{font-family:var(--rtc-font-head);font-weight:700;font-size:.65rem;text-transform:uppercase;letter-spacing:.5px;color:#666;transition:color .3s}
+    .rc-pstep.active .rc-plabel{color:#C00000}
+    .rc-pstep.done .rc-plabel{color:var(--rtc-text)}
+    @media(max-width:480px){.rc-plabel{font-size:.58rem}}
+    @media(min-width:769px){.rc-prog{top:112px}}
+
+    /* ── Wrap + Steps ─────────────────────────── */
+    .rc-wrap{max-width:720px;margin:0 auto;padding:24px 14px 80px}
+    .rc-step{display:none}
+    .rc-step.active{display:block;animation:rcFade .28s ease}
+    @keyframes rcFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+    /* ── Nav Buttons ──────────────────────────── */
+    .rc-nav{display:flex;gap:12px;margin-top:20px}
+    .btn-back{flex:1;padding:14px;border-radius:12px;border:2px solid var(--rtc-border);background:var(--rtc-bg-card);font-family:var(--rtc-font-head);font-weight:700;font-size:.9rem;color:var(--rtc-text-2);cursor:pointer;transition:all .15s}
+    .btn-next{flex:2;padding:15px;border-radius:12px;border:none;background:linear-gradient(135deg,#C00000,#900000);color:#fff;font-family:var(--rtc-font-head);font-weight:800;font-size:.98rem;cursor:pointer;box-shadow:0 4px 16px rgba(192,0,0,.3);transition:all .18s}
+    .btn-next:active{transform:scale(.98)}
+    .btn-next:disabled{background:#444;box-shadow:none;cursor:not-allowed;color:#888}
+
+    /* ── Sticky Cart Bar ──────────────────────── */
+    .rc-cart{position:fixed;bottom:160px;left:0;right:0;z-index:800;pointer-events:none;padding:0 14px}
+    .rc-cart-inner{max-width:720px;margin:0 auto;background:linear-gradient(135deg,#C00000,#8B0000);border-radius:14px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 8px 32px rgba(192,0,0,.5);pointer-events:all;transform:translateY(20px);opacity:0;transition:all .25s ease}
+    .rc-cart-inner.visible{transform:translateY(0);opacity:1}
+    .rc-cart-left{}
+    .rc-cart-label{font-size:.65rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.8px;margin-bottom:2px;font-family:var(--rtc-font-head)}
+    .rc-cart-price{font-family:var(--rtc-font-head);font-weight:900;font-size:1.35rem;color:#fff;letter-spacing:-.3px}
+    .rc-cart-count{font-size:.75rem;color:rgba(255,255,255,.7);background:rgba(255,255,255,.15);padding:3px 10px;border-radius:99px;white-space:nowrap;font-family:var(--rtc-font-head);font-weight:700}
+    @media(min-width:769px){.rc-cart{bottom:100px}}
+    @media(max-width:360px){.rc-cart-price{font-size:1.1rem}}
+
+    /* ── Category Sections ────────────────────── */
+    .rc-cat{margin-bottom:20px}
+    .rc-cat-hd{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--rtc-bg-card);border:1px solid var(--rtc-border);border-radius:14px;margin-bottom:10px;position:relative;overflow:hidden}
+    .rc-cat-hd::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:#C00000;border-radius:3px 0 0 3px}
+    .rc-cat-ic{width:36px;height:36px;border-radius:9px;background:rgba(192,0,0,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .rc-cat-ic svg{width:20px;height:20px;color:#C00000}
+    .rc-cat-nm{font-family:var(--rtc-font-head);font-weight:800;font-size:.95rem;color:var(--rtc-text)}
+    .rc-cat-badge{margin-left:auto;background:#C00000;color:#fff;font-family:var(--rtc-font-head);font-weight:800;font-size:.72rem;padding:3px 9px;border-radius:99px;display:none}
+    .rc-cat-badge.visible{display:inline-block}
+
+    /* ── Service Items ────────────────────────── */
+    .rc-items{display:flex;flex-direction:column;gap:8px;padding:0 4px}
+    .rc-item{position:relative}
+    .rc-item input[type=checkbox]{position:absolute;opacity:0;width:0;height:0}
+    .rc-lbl{display:flex;align-items:center;gap:12px;padding:13px 16px;border:1.5px solid var(--rtc-border);border-radius:11px;cursor:pointer;transition:all .15s;background:var(--rtc-bg-card);-webkit-tap-highlight-color:transparent}
+    .rc-lbl:hover{border-color:rgba(192,0,0,.4)}
+    .rc-item input:checked + .rc-lbl{border-color:#C00000;background:rgba(192,0,0,.05);box-shadow:0 0 0 2px rgba(192,0,0,.12)}
+    .rc-chk-box{width:22px;height:22px;border-radius:6px;border:2px solid rgba(255,255,255,.2);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+    .rc-item input:checked + .rc-lbl .rc-chk-box{background:#C00000;border-color:#C00000}
+    .rc-chk-box::after{content:'✓';color:#fff;font-size:.78rem;font-weight:900;display:none}
+    .rc-item input:checked + .rc-lbl .rc-chk-box::after{display:block}
+    .rc-item-body{flex:1;min-width:0}
+    .rc-item-nm{font-family:var(--rtc-font-head);font-weight:700;font-size:.88rem;color:var(--rtc-text);line-height:1.3}
+    .rc-item-ds{font-size:.75rem;color:var(--rtc-text-3);margin-top:2px}
+    .rc-item-pr{font-family:var(--rtc-font-head);font-weight:800;font-size:.82rem;color:#C00000;white-space:nowrap;flex-shrink:0;text-align:right}
+
+    /* ── m² Input (inline, appears when checked) ── */
+    .rc-m2-wrap{display:none;padding:12px 14px 14px 50px;margin-top:-2px;background:rgba(192,0,0,.04);border:1.5px solid #C00000;border-top:none;border-radius:0 0 11px 11px;animation:m2Slide .2s ease}
+    @keyframes m2Slide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+    .rc-m2-wrap.open{display:block}
+    .rc-m2-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .rc-m2-label{font-size:.78rem;color:var(--rtc-text-2);font-family:var(--rtc-font-head);font-weight:600;white-space:nowrap}
+    .rc-m2-input{width:100px;padding:9px 12px;border:1.5px solid var(--rtc-border);border-radius:8px;font-size:.92rem;font-family:var(--rtc-font-head);font-weight:700;color:var(--rtc-text);background:var(--rtc-bg-card-2);transition:border-color .15s;-moz-appearance:textfield}
+    .rc-m2-input::-webkit-outer-spin-button,.rc-m2-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+    .rc-m2-input:focus{outline:none;border-color:#C00000}
+    .rc-m2-unit{font-size:.82rem;color:var(--rtc-text-3);font-weight:600}
+    .rc-m2-result{margin-left:auto;font-family:var(--rtc-font-head);font-weight:800;font-size:.88rem;color:#C00000}
+    @media(max-width:400px){.rc-m2-wrap{padding-left:14px}}
+
+    /* ── Step 2: Optionen ─────────────────────── */
+    .opt-card{background:var(--rtc-bg-card);border:1px solid var(--rtc-border);border-radius:16px;padding:22px 20px;margin-bottom:16px}
+    .opt-title{font-family:var(--rtc-font-head);font-weight:800;font-size:.88rem;color:var(--rtc-text);margin-bottom:14px;text-transform:uppercase;letter-spacing:.06em}
+    .tog-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .tog{padding:14px 12px;border:2px solid var(--rtc-border);border-radius:12px;background:var(--rtc-bg);cursor:pointer;text-align:center;transition:all .15s;font-family:inherit;-webkit-tap-highlight-color:transparent}
+    .tog.sel{border-color:#C00000;background:rgba(192,0,0,.06);box-shadow:0 0 0 3px rgba(192,0,0,.1)}
+    .tog-nm{font-family:var(--rtc-font-head);font-weight:700;font-size:.9rem;color:var(--rtc-text)}
+    .tog-ds{font-size:.73rem;color:var(--rtc-text-3);margin-top:3px}
+    .opt-price-upd{background:var(--rtc-bg-2);border-radius:12px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;flex-wrap:wrap}
+    .opt-price-lbl{font-size:.75rem;color:var(--rtc-text-3);font-family:var(--rtc-font-head);text-transform:uppercase;letter-spacing:.06em}
+    .opt-price-val{font-family:var(--rtc-font-head);font-weight:900;font-size:1.3rem;color:#C00000}
+
+    /* ── Step 3: Ergebnis ─────────────────────── */
+    .res-box{background:linear-gradient(135deg,#C00000,#8B0000);border-radius:18px;padding:28px 22px;text-align:center;margin-bottom:16px}
+    .res-l{font-size:.7rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;font-family:var(--rtc-font-head)}
+    .res-price{font-family:var(--rtc-font-head);font-weight:900;font-size:clamp(1.8rem,7vw,2.6rem);color:#fff;letter-spacing:-.5px;margin-bottom:6px}
+    .res-note{font-size:.76rem;color:rgba(255,255,255,.6)}
+    .res-summary{background:var(--rtc-bg-2);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+    .res-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:.82rem}
+    .res-row:not(:last-child){border-bottom:1px solid var(--rtc-border)}
+    .res-row-k{color:var(--rtc-text-3);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
+    .res-row-v{color:var(--rtc-text);font-weight:700;text-align:right;white-space:nowrap;flex-shrink:0}
+    .res-points{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+    .rp{display:flex;align-items:center;gap:9px;font-size:.85rem;color:var(--rtc-text-2)}
+    .rp-c{color:#C00000;font-weight:900;flex-shrink:0}
+    .email-box{background:#141414;border-radius:14px;padding:20px 18px}
+    .email-t{font-family:var(--rtc-font-head);font-weight:800;font-size:.95rem;color:#fff;margin-bottom:4px}
+    .email-s{font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:14px}
+    .ei{width:100%;padding:12px 14px;border:1.5px solid #333;border-radius:10px;font-size:16px;font-family:var(--rtc-font-body);color:#fff;background:#242424;transition:border-color .15s;box-sizing:border-box;margin-bottom:8px}
+    .ei::placeholder{color:#666}
+    .ei:focus{outline:none;border-color:#C00000}
+    .send-btn{width:100%;padding:14px;border-radius:10px;border:none;background:linear-gradient(135deg,#C00000,#900000);color:#fff;font-family:var(--rtc-font-head);font-weight:800;font-size:.95rem;cursor:pointer;transition:all .18s}
+    .send-btn:active{transform:scale(.98)}
+    .send-btn:disabled{background:#444;cursor:not-allowed;color:#888}
+    .send-ok{background:rgba(34,197,94,.12);border:1.5px solid #22c55e;border-radius:10px;padding:13px 15px;font-size:.86rem;color:#4ade80;display:none;margin-top:10px;align-items:center;gap:8px}
+    .send-err{color:#ff6b6b;font-size:.8rem;margin-top:8px;display:none}
+    .cta-row{display:flex;gap:10px;margin-top:14px}
+    .cta-a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:14px 8px;border-radius:12px;background:#1a1a1a;color:#fff;font-family:var(--rtc-font-head);font-weight:700;font-size:.84rem;text-decoration:none;transition:all .18s}
+    .cta-b{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:14px 8px;border-radius:12px;border:2px solid var(--rtc-border);color:var(--rtc-text);font-family:var(--rtc-font-head);font-weight:700;font-size:.84rem;text-decoration:none;transition:all .18s}
+    .rc-restart{text-align:center;margin-top:14px}
+    .rc-restart button{background:none;border:none;color:#666;font-size:.78rem;cursor:pointer;text-decoration:underline}
+
+    @media(max-width:480px){
+      .rc-lbl{padding:11px 12px;gap:10px}
+      .rc-item-nm{font-size:.84rem}
+      .rc-item-pr{font-size:.76rem}
+      .rc-cat-hd{padding:12px 14px}
+      .tog{padding:12px 10px}
+    }
+
+    /* Accordion */
+    .rc-cat-hd{cursor:pointer;user-select:none;justify-content:space-between;-webkit-tap-highlight-color:transparent}
+    .rc-cat-hd:hover{background:rgba(192,0,0,.06)}
+    .rc-cat-arrow{font-size:1rem;color:var(--rtc-text-3);transition:transform .28s ease;flex-shrink:0;margin-left:auto;padding-left:10px;font-style:normal}
+    .rc-cat.open .rc-cat-arrow{transform:rotate(90deg)}
+    .rc-items-wrap{max-height:0;overflow:hidden;transition:max-height .38s cubic-bezier(.4,0,.2,1),opacity .28s ease;opacity:0}
+    .rc-cat.open .rc-items-wrap{max-height:1400px;opacity:1}
+    .rc-cat-hd .rc-cat-badge{font-size:.7rem;padding:2px 9px;border-radius:99px;background:#C00000;color:#fff;font-family:var(--rtc-font-head);font-weight:700;display:none;flex-shrink:0;margin-left:8px}
+    .rc-cat-hd .rc-cat-badge.visible{display:inline-block}
+    /* Info-Banner oben */
+    .rc-info-banner{background:var(--rtc-bg-card);border:1px solid var(--rtc-border);border-radius:14px;padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+    .rc-info-icon{font-size:1.4rem;flex-shrink:0}
+    .rc-info-text{font-size:.84rem;color:var(--rtc-text-2);line-height:1.5}
+    .rc-info-text strong{color:var(--rtc-text);display:block;margin-bottom:2px;font-family:var(--rtc-font-head)}
+  </style>
+</head>
+<body class="rw-page rc-body">
+
+  {% include 'components/rw_nav.html' %}
+
+  <div class="rc-hero">
+    <div class="rw-container">
+      <h1>&#128200; <span>Sofort</span>-Angebot</h1>
+      <p>Beliebig viele Leistungen kombinieren &ndash; Richtpreis wird live berechnet.</p>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="rc-prog">
+    <div class="rc-prog-inner">
+      <div class="rc-pstep active" id="p1"><div class="rc-pbar"></div><div class="rc-plabel">Leistungen</div></div>
+      <div class="rc-pstep" id="p2"><div class="rc-pbar"></div><div class="rc-plabel">Optionen</div></div>
+      <div class="rc-pstep" id="p3"><div class="rc-pbar"></div><div class="rc-plabel">Angebot</div></div>
+    </div>
+  </div>
+
+  <div class="rc-wrap">
+
+    <!-- ── STEP 1: Leistungen auswählen ── -->
+    <div class="rc-step active" id="s1">
+      <div class="rc-info-banner">
+        <span class="rc-info-icon">&#128203;</span>
+        <div class="rc-info-text">
+          <strong>Mehrere Leistungen kombinieren</strong>
+          Klappen Sie Bereiche auf und w&auml;hlen Sie beliebig viele Leistungen. Der Richtpreis wird live summiert.
+        </div>
+      </div>
+      <div id="cats-container"></div>
+      <div class="rc-nav" style="margin-top:24px">
+        <button class="btn-next" id="b1" onclick="go(2)" disabled style="flex:1">Weiter &rarr;</button>
+      </div>
+    </div>
+
+    <!-- ── STEP 2: Optionen ── -->
+    <div class="rc-step" id="s2">
+      <div class="opt-card">
+        <div class="opt-title">Auftraggeber</div>
+        <div class="tog-grid">
+          <button class="tog sel" id="k-privat" onclick="setOpt('kunde','privat')">
+            <div class="tog-nm">&#127968; Privat</div>
+            <div class="tog-ds">Privathaushalt</div>
+          </button>
+          <button class="tog" id="k-gewerbe" onclick="setOpt('kunde','gewerbe')">
+            <div class="tog-nm">&#127970; Gewerbe</div>
+            <div class="tog-ds">Firma / Gewerbeobjekt</div>
+          </button>
+        </div>
+      </div>
+      <div class="opt-card">
+        <div class="opt-title">Zeitrahmen</div>
+        <div class="tog-grid">
+          <button class="tog sel" id="d-standard" onclick="setOpt('express',false)">
+            <div class="tog-nm">&#128197; Standard</div>
+            <div class="tog-ds">Nach Terminplan</div>
+          </button>
+          <button class="tog" id="d-express" onclick="setOpt('express',true)">
+            <div class="tog-nm">&#9889; Express</div>
+            <div class="tog-ds">Bevorzugt (+20&nbsp;%)</div>
+          </button>
+        </div>
+        <div class="opt-price-upd" style="margin-top:16px">
+          <div>
+            <div class="opt-price-lbl">Aktueller Richtpreis</div>
+            <div class="opt-price-val" id="opt-price">0 &euro;</div>
+          </div>
+          <div id="opt-items-sum" style="font-size:.78rem;color:var(--rtc-text-3)"></div>
+        </div>
+      </div>
+      <div class="rc-nav">
+        <button class="btn-back" onclick="go(1)">&larr; Zur&uuml;ck</button>
+        <button class="btn-next" onclick="go(3)">Angebot anzeigen &rarr;</button>
+      </div>
+    </div>
+
+    <!-- ── STEP 3: Ergebnis ── -->
+    <div class="rc-step" id="s3">
+      <div class="res-box">
+        <div class="res-l">Ihr Gesamt-Richtpreis</div>
+        <div class="res-price" id="res-price"></div>
+        <div class="res-note">Unverbindlich &ndash; Festpreis nach kostenloser Besichtigung</div>
+      </div>
+      <div class="res-summary" id="res-summary"></div>
+      <div class="res-points">
+        <div class="rp"><span class="rp-c">&#10003;</span> Festpreis nach kostenloser Besichtigung</div>
+        <div class="rp"><span class="rp-c">&#10003;</span> Keine versteckten Kosten</div>
+        <div class="rp"><span class="rp-c">&#10003;</span> Fachgerechte Ausf&uuml;hrung nach VDE&thinsp;/&thinsp;DIN</div>
+      </div>
+      <div class="email-box">
+        <div class="email-t">&#9993; Angebot per E-Mail erhalten</div>
+        <div class="email-s">Wir senden Ihnen den Richtpreis zu &ndash; kostenlos &amp; unverbindlich.</div>
+        <div style="display:none"><input id="hp" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <input class="ei" id="en" placeholder="Ihr Name *" autocomplete="name" type="text">
+        <input class="ei" id="em" placeholder="Ihre E-Mail-Adresse *" autocomplete="email" type="email">
+        <input class="ei" id="ep" placeholder="Telefon (optional)" autocomplete="tel" type="tel">
+        <button class="send-btn" id="sbtn" onclick="send()">Richtpreis jetzt erhalten &rarr;</button>
+        <div class="send-ok" id="sok">&#10003;&nbsp; Gesendet! Wir melden uns schnell bei Ihnen.</div>
+        <div class="send-err" id="serr"></div>
+      </div>
+      <div class="cta-row">
+        <a href="/anfrage/" class="cta-a">&#128203; Direkt anfragen</a>
+        <a href="tel:+491727528254" class="cta-b">&#128222; 0172&thinsp;752&thinsp;8254</a>
+      </div>
+      <div class="rc-restart"><button onclick="restart()">Neue Berechnung starten</button></div>
+    </div>
+
+  </div>
+
+  <!-- Sticky cart bar -->
+  <div class="rc-cart" id="rc-cart" style="display:none">
+    <div class="rc-cart-inner" id="rc-cart-inner">
+      <div class="rc-cart-left">
+        <div class="rc-cart-label">Richtpreis gesamt</div>
+        <div class="rc-cart-price" id="cart-price">0 &euro;</div>
+      </div>
+      <div class="rc-cart-count" id="cart-count">0 Leistungen</div>
+    </div>
+  </div>
+
+  {% include 'components/rw_footer.html' %}
+
+  <script>
+  // ===================================================================
+  //  RTC-SERVICE SOFORT-ANGEBOT — Multi-Select-Preisrechner
+  // ===================================================================
+
+  // ── Leistungsdaten ──────────────────────────────────────────────────
+  var CATS = [
+    { id:'klima', name:'Klimatechnik',
+      icon:'<svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1.6\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><rect x=\'1\' y=\'7\' width=\'22\' height=\'10\' rx=\'2.5\'/><path d=\'M5 12h14\'/><circle cx=\'8\' cy=\'12\' r=\'.8\' fill=\'currentColor\' stroke=\'none\'/><circle cx=\'12\' cy=\'12\' r=\'.8\' fill=\'currentColor\' stroke=\'none\'/><circle cx=\'16\' cy=\'12\' r=\'.8\' fill=\'currentColor\' stroke=\'none\'/><path d=\'M5 7V5.5A1.5 1.5 0 016.5 4h11A1.5 1.5 0 0119 5.5V7\'/></svg>',
+      items:[
+        { id:'split_s',   nm:'Split-Klimaanlage bis 25&nbsp;m&sup2;',   ds:'1&nbsp;Innen- + 1&nbsp;Au&szlig;enger&auml;t',    pn:900,  px:1500 },
+        { id:'split_m',   nm:'Split-Klimaanlage 25&ndash;60&nbsp;m&sup2;', ds:'Gr&ouml;&szlig;ere R&auml;ume / B&uuml;ros',   pn:1300, px:2100 },
+        { id:'multi2',    nm:'Multi-Split (2&nbsp;Ger&auml;te)',         ds:'z.B. Wohn- + Schlafzimmer',                        pn:2200, px:3800 },
+        { id:'multi4',    nm:'Multi-Split (3&ndash;4&nbsp;Ger&auml;te)',  ds:'Mehrere R&auml;ume gleichzeitig',                  pn:3800, px:6200 },
+        { id:'klima_svc', nm:'Klimaanlage&nbsp;Wartung',                 ds:'J&auml;hrlicher Service + Filterwechsel',           pn:100,  px:280  },
+        { id:'klima_rep', nm:'Reparatur / Diagnose',                     ds:'St&ouml;rungsbehebung vor Ort',                     pn:180,  px:600  }
+      ]
+    },
+    { id:'elektro', name:'Elektrotechnik',
+      icon:'<svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1.6\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><circle cx=\'12\' cy=\'12\' r=\'10\'/><circle cx=\'9.2\' cy=\'10.5\' r=\'1.5\' fill=\'currentColor\' stroke=\'none\'/><circle cx=\'14.8\' cy=\'10.5\' r=\'1.5\' fill=\'currentColor\' stroke=\'none\'/><path d=\'M9.2 13.5v2.5M14.8 13.5v2.5\'/><path d=\'M4 15h16\'/></svg>',
+      items:[
+        { id:'pv',          nm:'Photovoltaik-Anlage',                       ds:'250&nbsp;&euro; pro m&sup2; Modulfläche',          pn:250,  px:250,  m2:true, m2direct:true, m2label:'Modulfläche in m²', m2unit:'m²', l:'PV-Anlage' },
+        { id:'pv_speicher',  nm:'Batteriespeicher (f&uuml;r PV)',            ds:'Pufferspeicher, inkl. Installation',               pn:3500, px:9000 },
+        { id:'wallbox',      nm:'Wallbox (E-Auto-Laden)',                    ds:'Ladestation inkl. Zuleitung nach VDE',              pn:750,  px:1400 },
+        { id:'uv',           nm:'Unterverteilung erneuern',                  ds:'Sicherungskasten, Leitungsschutz',                  pn:900,  px:2200 },
+        { id:'wohnung_s',    nm:'Elektro Wohnung bis 60&nbsp;m&sup2;',       ds:'Vollst&auml;ndige Neuinstallation nach VDE',        pn:3200, px:6500 },
+        { id:'wohnung_l',    nm:'Elektro Wohnung &uuml;ber 60&nbsp;m&sup2;', ds:'Gro&szlig;e Wohnung oder Haus',                    pn:5800, px:13000},
+        { id:'elektro_klein',nm:'Kleinarbeiten / Reparatur',                 ds:'Steckdosen, Schalter, Leitungen',                   pn:200,  px:500  }
+      ]
+    },
+    { id:'sicher', name:'Sicherheitstechnik',
+      icon:'<svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1.6\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><path d=\'M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9\'/><path d=\'M13.73 21a2 2 0 01-3.46 0\'/><path d=\'M12 2v3\'/></svg>',
+      items:[
+        { id:'rauch',       nm:'Rauchmelder (3&ndash;5&nbsp;St&uuml;ck)',  ds:'Verdrahtet, VdS-gepr&uuml;ft',                     pn:280,  px:650  },
+        { id:'brand_wohn',  nm:'Wohnungsbrandschutz komplett',              ds:'Alle R&auml;ume, Abnahmeprotokoll',                  pn:900,  px:2200 },
+        { id:'einbruch',    nm:'Einbruchmeldeanlage',                       ds:'Melder, Kontakte, Sirene, Zentrale',                 pn:1600, px:4800 },
+        { id:'brand_gew',   nm:'Gewerbe Brandmeldeanlage',                  ds:'DIN&nbsp;14675, Aufschaltung Leitstelle',            pn:2800, px:9000 },
+        { id:'kamera_s',    nm:'Video&uuml;berwachung 2&ndash;3 Kameras',  ds:'Eingang, Hof, Garten',                               pn:750,  px:1900 },
+        { id:'kamera_m',    nm:'Video&uuml;berwachung 4&ndash;6 Kameras',  ds:'Gewerbe, Mehrfamilienhaus',                          pn:1900, px:4800 },
+        { id:'kamera_l',    nm:'Video&uuml;berwachung 7&ndash;12 Kameras', ds:'Gro&szlig;es Objekt, Lager',                         pn:4500, px:11000}
+      ]
+    },
+    { id:'heizung', name:'Heizung &amp; Sanit&auml;r',
+      icon:'<svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1.6\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><rect x=\'2\' y=\'13\' width=\'20\' height=\'8\' rx=\'2\'/><path d=\'M6 13v-2M10 13V9M14 13V9M18 13v-2\'/><path d=\'M5.5 9Q6.5 7.5 5.5 6M9.5 8Q10.5 6 9.5 4.5M14.5 8Q15.5 6 14.5 4.5M18.5 9Q19.5 7.5 18.5 6\'/></svg>',
+      items:[
+        { id:'heiz_svc',    nm:'Heizungswartung',                           ds:'Inspektion + Reinigung + Protokoll',                 pn:150,  px:350  },
+        { id:'gastherme',   nm:'Gas-&thinsp;/&thinsp;&Ouml;lheizung tauschen', ds:'Demontage + Montage, inkl. Entsorgung',          pn:3500, px:7500 },
+        { id:'waermepumpe', nm:'W&auml;rmepumpe',                           ds:'Luft-Wasser, inkl. Planung &amp; F&ouml;rderantrag', pn:9500, px:24000},
+        { id:'fbh',         nm:'Fu&szlig;bodenheizung',                     ds:'700&ndash;1.500&nbsp;&euro; je 10&nbsp;m&sup2;',     pn:700,  px:1500, m2:true, m2step10:true, m2label:'Fläche in m²', m2unit:'m²', l:'Fußbodenheizung' },
+        { id:'hyd_abgl',    nm:'Hydraulischer Abgleich',                    ds:'Energieoptimierung, f&ouml;rderf&auml;hig',          pn:450,  px:1300 },
+        { id:'bad_s',       nm:'Badsanierung bis 6&nbsp;m&sup2;',           ds:'Kleinbad, komplett',                                 pn:5000, px:10000},
+        { id:'bad_l',       nm:'Badsanierung 6&ndash;12&nbsp;m&sup2;',      ds:'Gro&szlig;es Bad, komplett',                         pn:8000, px:18000}
+      ]
+    },
+    { id:'sanierung', name:'Sanierung &amp; Renovierung',
+      icon:'<svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1.6\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><path d=\'M3 9.5L12 3l9 6.5\'/><path d=\'M6 9.5V20h12V9.5\'/><path d=\'M9 20v-5.5h6V20\'/><rect x=\'14.5\' y=\'4.5\' width=\'3.5\' height=\'2.5\' rx=\'.5\' stroke-width=\'1.3\'/><path d=\'M16.25 7v3\' stroke-width=\'1.3\'/></svg>',
+      items:[
+        { id:'maler',    nm:'Malerarbeiten',      ds:'150&ndash;350&nbsp;&euro; je 10&nbsp;m&sup2;',  pn:150, px:350, m2:true, m2step10:true, m2label:'Fläche in m²', m2unit:'m²', l:'Malerarbeiten' },
+        { id:'boden',    nm:'Bodenbelag legen',   ds:'300&ndash;700&nbsp;&euro; je 10&nbsp;m&sup2;',  pn:300, px:700, m2:true, m2step10:true, m2label:'Fläche in m²', m2unit:'m²', l:'Bodenbelag' },
+        { id:'komplett', nm:'Komplettrenovierung',ds:'200&ndash;420&nbsp;&euro; je m&sup2;',           pn:200, px:420, m2:true, m2direct:true, m2label:'Fläche in m²', m2unit:'m²', l:'Komplettrenovierung' },
+        { id:'trockenbau',nm:'Trockenbau',        ds:'400&ndash;900&nbsp;&euro; je 10&nbsp;m&sup2;',  pn:400, px:900, m2:true, m2step10:true, m2label:'Fläche in m²', m2unit:'m²', l:'Trockenbau' }
+      ]
+    },
+    { id:'kaelte', name:'K&auml;lte- &amp; K&uuml;hltechnik',
+      icon:'<svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1.6\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><path d=\'M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07\'/><circle cx=\'12\' cy=\'12\' r=\'3\'/></svg>',
+      items:[
+        { id:'kaelte_svc',  nm:'Wartung K&auml;lteanlage',          ds:'Inspektion, Pr&uuml;fung, Dichtigkeitstest', pn:280,  px:650  },
+        { id:'kaelte_rep',  nm:'Reparatur / Diagnose',               ds:'St&ouml;rungsbehebung',                       pn:450,  px:1400 },
+        { id:'kuehlzelle_s',nm:'K&uuml;hlzelle klein (bis 8&nbsp;m&sup3;)', ds:'Gastro, Handel',               pn:5500, px:13000},
+        { id:'kuehlzelle_l',nm:'K&uuml;hlzelle gro&szlig; (&uuml;ber 8&nbsp;m&sup3;)', ds:'Lager, Produktion',    pn:11000,px:28000},
+        { id:'server_kuehl',nm:'Serverraumk&uuml;hlung',             ds:'Pr&auml;zisionsk&uuml;hlung IT',             pn:3500, px:10000}
+      ]
+    }
+  ];
+
+  // ── Zustand ─────────────────────────────────────────────────────────
+  var st = {
+    sel: {},   // { item_id: { m2val: number } }
+    kunde: 'privat',
+    express: false
+  };
+
+  // ── Hilfsfunktionen ─────────────────────────────────────────────────
+  function fmtN(n){ return Math.round(n).toLocaleString('de-DE'); }
+
+  function getItem(id){
+    for(var i=0;i<CATS.length;i++){
+      for(var j=0;j<CATS[i].items.length;j++){
+        if(CATS[i].items[j].id===id) return CATS[i].items[j];
+      }
+    }
+    return null;
+  }
+
+  function itemPrice(item, m2val){
+    if(!item.m2) return { pn:item.pn, px:item.px };
+    var v = parseFloat(m2val)||0;
+    if(v<=0) return { pn:0, px:0 };
+    if(item.m2direct){ return { pn:item.pn*v, px:item.px*v }; }
+    if(item.m2step10){ var f=Math.ceil(v/10); return { pn:item.pn*f, px:item.px*f }; }
+    return { pn:0, px:0 };
+  }
+
+  function calcTotal(){
+    var pn=0, px=0;
+    Object.keys(st.sel).forEach(function(id){
+      var item=getItem(id);
+      if(!item) return;
+      var p=itemPrice(item, st.sel[id].m2val);
+      pn+=p.pn; px+=p.px;
+    });
+    if(st.express){ pn=Math.round(pn*1.2/10)*10; px=Math.round(px*1.2/10)*10; }
+    return { pn:pn, px:px };
+  }
+
+  function selCount(){
+    var c=0;
+    Object.keys(st.sel).forEach(function(id){
+      var item=getItem(id);
+      if(!item) return;
+      if(!item.m2 || (parseFloat(st.sel[id].m2val)||0)>0) c++;
+    });
+    return c;
+  }
+
+  function totalStr(c){
+    if(!c) return '';
+    var t=calcTotal();
+    if(t.pn===0&&t.px===0) return '—';
+    if(t.pn===t.px) return fmtN(t.pn)+' €';
+    return fmtN(t.pn)+' – '+fmtN(t.px)+' €';
+  }
+
+  // ── UI updaten ──────────────────────────────────────────────────────
+  function updateUI(){
+    var c=selCount();
+    var t=calcTotal();
+
+    // Cart-Bar
+    var cart=document.getElementById('rc-cart');
+    var inner=document.getElementById('rc-cart-inner');
+    if(c>0){
+      cart.style.display='block';
+      setTimeout(function(){ inner.classList.add('visible'); }, 10);
+      document.getElementById('cart-price').innerHTML=totalStr(c)||'<span style="font-size:.9rem;color:rgba(255,255,255,.5)">Fläche eingeben</span>';
+      document.getElementById('cart-count').textContent=c+(c===1?' Leistung':' Leistungen');
+    } else {
+      inner.classList.remove('visible');
+      setTimeout(function(){ if(!selCount()) cart.style.display='none'; }, 260);
+    }
+
+    // Weiter-Button Step 1
+    var b1=document.getElementById('b1');
+    if(b1) b1.disabled=(c===0);
+
+    // Cat-Badges
+    CATS.forEach(function(cat){
+      var n=0;
+      cat.items.forEach(function(item){
+        if(st.sel[item.id]){
+          if(!item.m2||(parseFloat(st.sel[item.id].m2val)||0)>0) n++;
+        }
+      });
+      var badge=document.getElementById('badge-'+cat.id);
+      if(badge){
+        badge.textContent = n > 0 ? (n === 1 ? '1 ausgewählt' : n + ' ausgewählt') : '';
+        badge.classList.toggle('visible', n > 0);
+      }
+    });
+
+    // Step 2 price display
+    var op=document.getElementById('opt-price');
+    var os=document.getElementById('opt-items-sum');
+    if(op){
+      op.innerHTML=totalStr(c)||'0 €';
+      if(os) os.textContent=c+(c===1?' Leistung ausgewählt':' Leistungen ausgewählt');
+    }
+  }
+
+  // ── Checkbox toggle ─────────────────────────────────────────────────
+  function toggleItem(id){
+    var cb=document.getElementById('chk-'+id);
+    var m2wrap=document.getElementById('m2wrap-'+id);
+    if(cb.checked){
+      st.sel[id]={ m2val:'' };
+      if(m2wrap) m2wrap.classList.add('open');
+    } else {
+      delete st.sel[id];
+      if(m2wrap){
+        m2wrap.classList.remove('open');
+        var inp=document.getElementById('m2inp-'+id);
+        if(inp) inp.value='';
+      }
+    }
+    updateUI();
+  }
+
+  // ── m²-Eingabe ──────────────────────────────────────────────────────
+  function updateM2(id, val){
+    if(st.sel[id]) st.sel[id].m2val=val;
+    // Live-Ergebnis in der Eingabezeile
+    var item=getItem(id);
+    var res=document.getElementById('m2res-'+id);
+    if(res && item){
+      var v=parseFloat(val)||0;
+      if(v>0){
+        var p=itemPrice(item,v);
+        if(p.pn===p.px) res.textContent='= '+fmtN(p.pn)+' €';
+        else res.textContent='= '+fmtN(p.pn)+' – '+fmtN(p.px)+' €';
+      } else {
+        res.textContent='';
+      }
+    }
+    updateUI();
+  }
+
+  // ── Optionen ─────────────────────────────────────────────────────────
+  function setOpt(key, val){
+    st[key]=val;
+    if(key==='kunde'){
+      document.getElementById('k-privat').classList.toggle('sel',val==='privat');
+      document.getElementById('k-gewerbe').classList.toggle('sel',val==='gewerbe');
+    }
+    if(key==='express'){
+      document.getElementById('d-standard').classList.toggle('sel',!val);
+      document.getElementById('d-express').classList.toggle('sel',val);
+    }
+    updateUI();
+  }
+
+  // ── Navigation ────────────────────────────────────────────────────────
+  function go(n){
+    if(n===2 && selCount()===0) return;
+    if(n===3) buildResult();
+    for(var i=1;i<=3;i++){
+      document.getElementById('s'+i).classList.toggle('active',i===n);
+      var p=document.getElementById('p'+i);
+      p.className='rc-pstep'+(i===n?' active':(i<n?' done':''));
+    }
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  // ── Ergebnis aufbauen ─────────────────────────────────────────────────
+  function buildResult(){
+    var t=calcTotal();
+    var rp=document.getElementById('res-price');
+    if(t.pn===t.px) rp.innerHTML=fmtN(t.pn)+' €';
+    else rp.innerHTML=fmtN(t.pn)+' € – '+fmtN(t.px)+' €';
+
+    var rows='';
+    Object.keys(st.sel).forEach(function(id){
+      var item=getItem(id);
+      if(!item) return;
+      var p=itemPrice(item,st.sel[id].m2val);
+      var v=parseFloat(st.sel[id].m2val)||0;
+      var lbl=item.l||item.nm.replace(/&[^;]+;/g,'').replace(/<[^>]+>/g,'').trim();
+      var detail=item.m2&&v>0?(' &middot; '+v+' '+item.m2unit):'';
+      var prStr=p.pn>0?(p.pn===p.px?fmtN(p.pn)+' €':fmtN(p.pn)+' – '+fmtN(p.px)+' €'):'—';
+      rows+='<div class="res-row"><span class="res-row-k">'+lbl+detail+'</span><span class="res-row-v">'+prStr+'</span></div>';
+    });
+    if(st.express) rows+='<div class="res-row" style="color:var(--rtc-primary)"><span class="res-row-k">Express-Zuschlag (+20&thinsp;%)</span><span class="res-row-v">inklusive</span></div>';
+    document.getElementById('res-summary').innerHTML=rows||'<div style="color:var(--rtc-text-3);font-size:.84rem;text-align:center;padding:8px">Keine Leistungen ausgew&auml;hlt</div>';
+  }
+
+  // ── Neu starten ──────────────────────────────────────────────────────
+  function restart(){
+    st={ sel:{}, kunde:'privat', express:false };
+    CATS.forEach(function(cat){
+      var catEl=document.getElementById('rc-cat-'+cat.id);
+      if(catEl){
+        catEl.classList.remove('open');
+        var hd=catEl.querySelector('.rc-cat-hd');
+        if(hd) hd.setAttribute('aria-expanded','false');
+      }
+      cat.items.forEach(function(item){
+        var cb=document.getElementById('chk-'+item.id);
+        if(cb) cb.checked=false;
+        if(item.m2){
+          var wrap=document.getElementById('m2wrap-'+item.id);
+          var inp=document.getElementById('m2inp-'+item.id);
+          var res=document.getElementById('m2res-'+item.id);
+          if(wrap) wrap.classList.remove('open');
+          if(inp) inp.value='';
+          if(res) res.textContent='';
+        }
+      });
+    });
+    var cartInner=document.getElementById('rc-cart-inner');
+    if(cartInner) cartInner.classList.remove('visible');
+    var cart=document.getElementById('rc-cart');
+    if(cart) setTimeout(function(){ cart.style.display='none'; }, 260);
+    document.getElementById('k-privat').classList.add('sel');
+    document.getElementById('k-gewerbe').classList.remove('sel');
+    document.getElementById('d-standard').classList.add('sel');
+    document.getElementById('d-express').classList.remove('sel');
+    document.getElementById('en').value='';
+    document.getElementById('em').value='';
+    document.getElementById('ep').value='';
+    var sbtn=document.getElementById('sbtn'); sbtn.style.display=''; sbtn.disabled=false; sbtn.textContent='Richtpreis jetzt erhalten →';
+    document.getElementById('sok').style.display='none';
+    document.getElementById('serr').style.display='none';
+    updateUI();
+    go(1);
+  }
+
+  // ── Absenden ─────────────────────────────────────────────────────────
+  function send(){
+    var n=document.getElementById('en').value.trim();
+    var e=document.getElementById('em').value.trim();
+    var tel=document.getElementById('ep').value.trim();
+    var err=document.getElementById('serr');
+    err.style.display='none';
+    if(!n){ err.textContent='Bitte geben Sie Ihren Namen ein.'; err.style.display='block'; return; }
+    if(!e||e.indexOf('@')<1){ err.textContent='Bitte geben Sie eine gültige E-Mail-Adresse ein.'; err.style.display='block'; return; }
+
+    var labels=[];
+    Object.keys(st.sel).forEach(function(id){
+      var item=getItem(id);
+      if(!item) return;
+      var lbl=item.l||item.nm.replace(/&[^;]+;/g,'').replace(/<[^>]+>/g,'').trim();
+      var v=parseFloat(st.sel[id].m2val)||0;
+      if(item.m2&&v>0) lbl+=' ('+v+' '+item.m2unit+')';
+      labels.push(lbl);
+    });
+    var t=calcTotal();
+    var groesse=st.kunde==='gewerbe'?'Gewerbe':'Privat';
+    if(st.express) groesse+=' / Express';
+    var tok=(document.querySelector('meta[name="csrftoken"]')||{}).content||'';
+
+    var btn=document.getElementById('sbtn'); btn.disabled=true; btn.textContent='Sende...';
+
+    fetch('/preisangebot/',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','X-CSRFToken':tok},
+      body:JSON.stringify({
+        name:n, email:e,
+        website:document.getElementById('hp').value,
+        leistung_label:labels.join(', ')+(tel?' | Tel: '+tel:''),
+        groesse_label:groesse,
+        pmin:t.pn, pmax:t.px
+      })
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.ok){
+        document.getElementById('sok').style.display='flex';
+        btn.style.display='none';
+      } else {
+        err.textContent=d.error||'Fehler. Bitte erneut versuchen.';
+        err.style.display='block';
+        btn.disabled=false; btn.textContent='Richtpreis jetzt erhalten →';
+      }
+    }).catch(function(){
+      err.textContent='Verbindungsfehler. Bitte prüfen Sie Ihre Verbindung.';
+      err.style.display='block';
+      btn.disabled=false; btn.textContent='Richtpreis jetzt erhalten →';
+    });
+  }
+
+  // ── Akkordeon toggle ─────────────────────────────────────────────────
+  function toggleCat(id){
+    var cat = document.getElementById('rc-cat-'+id);
+    if(!cat) return;
+    var wasOpen = cat.classList.contains('open');
+    cat.classList.toggle('open', !wasOpen);
+    var hd = cat.querySelector('.rc-cat-hd');
+    if(hd) hd.setAttribute('aria-expanded', wasOpen ? 'false' : 'true');
+    if(!wasOpen){
+      setTimeout(function(){
+        cat.scrollIntoView({behavior:'smooth', block:'nearest'});
+      }, 40);
+    }
+  }
+
+  // ── DOM aufbauen ──────────────────────────────────────────────────────
+  (function buildDOM(){
+    var container=document.getElementById('cats-container');
+    CATS.forEach(function(cat){
+      var catDiv=document.createElement('div');
+      catDiv.className='rc-cat';
+      catDiv.id='rc-cat-'+cat.id;
+
+      // Header mit Arrow + collapse/expand
+      var hd=document.createElement('div');
+      hd.className='rc-cat-hd';
+      hd.setAttribute('role','button');
+      hd.setAttribute('aria-expanded','false');
+      hd.setAttribute('onclick',"toggleCat('"+cat.id+"')");
+      hd.innerHTML=
+        '<div class="rc-cat-ic">'+cat.icon+'</div>'+
+        '<div class="rc-cat-nm">'+cat.name+'</div>'+
+        '<span class="rc-cat-badge" id="badge-'+cat.id+'"></span>'+
+        '<span class="rc-cat-arrow" aria-hidden="true">&#x203A;</span>';
+      catDiv.appendChild(hd);
+
+      // Items-Wrapper für Collapse-Animation
+      var wrap=document.createElement('div');
+      wrap.className='rc-items-wrap';
+      wrap.id='wrap-'+cat.id;
+
+      // Items
+      var items=document.createElement('div');
+      items.className='rc-items';
+      items.style.padding='4px 0 12px';
+
+      cat.items.forEach(function(item){
+        var div=document.createElement('div');
+        div.className='rc-item';
+
+        // Price label
+        var prStr;
+        if(item.m2direct&&item.pn===item.px) prStr=fmtN(item.pn)+' €/m²';
+        else if(item.m2step10) prStr=fmtN(item.pn)+' – '+fmtN(item.px)+' €/10m²';
+        else if(item.pn===item.px) prStr=fmtN(item.pn)+' €';
+        else prStr=fmtN(item.pn)+' – '+fmtN(item.px)+' €';
+
+        var cbId='chk-'+item.id;
+        div.innerHTML=
+          '<input type="checkbox" id="'+cbId+'" onchange="toggleItem(\''+item.id+'\')">'+
+          '<label for="'+cbId+'" class="rc-lbl">'+
+            '<span class="rc-chk-box" aria-hidden="true"></span>'+
+            '<div class="rc-item-body">'+
+              '<div class="rc-item-nm">'+item.nm+'</div>'+
+              '<div class="rc-item-ds">'+item.ds+'</div>'+
+            '</div>'+
+            '<div class="rc-item-pr">'+prStr+'</div>'+
+          '</label>';
+
+        // m²-Eingabe falls benötigt
+        if(item.m2){
+          var m2d=document.createElement('div');
+          m2d.className='rc-m2-wrap';
+          m2d.id='m2wrap-'+item.id;
+          m2d.innerHTML=
+            '<div class="rc-m2-row">'+
+              '<label for="m2inp-'+item.id+'" class="rc-m2-label">'+item.m2label+':</label>'+
+              '<input type="number" id="m2inp-'+item.id+'" class="rc-m2-input" min="1" step="1" placeholder="0" '+
+                'oninput="updateM2(\''+item.id+'\',this.value)" inputmode="numeric">'+
+              '<span class="rc-m2-unit">'+item.m2unit+'</span>'+
+              '<span class="rc-m2-result" id="m2res-'+item.id+'"></span>'+
+            '</div>';
+          div.appendChild(m2d);
+        }
+
+        items.appendChild(div);
+      });
+
+      wrap.appendChild(items);
+      catDiv.appendChild(wrap);
+      container.appendChild(catDiv);
+    });
+
+    updateUI();
+  })();
+  </script>
+
+  {% include 'components/rw_js.html' %}
+
+</body>
+</html>

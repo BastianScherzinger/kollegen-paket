@@ -1,0 +1,518 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="RTC-Service kooperiert mit FSH GmbH &ndash; zertifiziertem Netze BW Installateur und Ingenieur-&Ouml;konom. F&uuml;r Netzanschl&uuml;sse, PV, Wallbox und komplexe Elektroprojekte.">
+  <title>Kooperationen &amp; Partner &ndash; RTC-Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3e%3crect width='100' height='100' rx='14' fill='%23C00000'/%3e%3ctext y='.9em' font-size='52' font-family='Arial' font-weight='900' fill='white' x='6'%3eRTC%3c/text%3e%3c/svg%3e">
+  {% include 'components/rw_seo.html' with seo_noindex=False seo_title="Kooperationen & Partner – RTC-Service" seo_description="RTC-Service kooperiert mit FSH GmbH – zertifiziertem Netze BW Installateur und Ingenieur-Ökonom. Für Netzanschlüsse, PV, Wallbox und komplexe Elektroprojekte." seo_path="/kooperationen/" seo_breadcrumb_name="Kooperationen" %}
+  <link rel="stylesheet" href="{% static 'css/rtc.css' %}">
+  <style>
+    /* ── Partner-Intro Strip ──────────────────────────── */
+    .koop-intro {
+      background: var(--rtc-bg-2);
+      border-bottom: 1px solid var(--rtc-border);
+      padding: 40px 0;
+    }
+    .koop-intro-strip {
+      display: flex;
+      gap: 0;
+      align-items: stretch;
+    }
+    .koop-intro-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      padding: 0 32px;
+      border-right: 1px solid var(--rtc-border);
+    }
+    .koop-intro-item:last-child { border-right: none; }
+    .koop-intro-check {
+      flex-shrink: 0;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(192,0,0,0.15);
+      border: 1px solid rgba(192,0,0,0.35);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: var(--rtc-primary);
+      font-weight: 900;
+    }
+    .koop-intro-text {
+      font-size: 0.88rem;
+      color: var(--rtc-text-2);
+      line-height: 1.55;
+    }
+    .koop-intro-text strong {
+      display: block;
+      color: var(--rtc-text);
+      font-size: 0.92rem;
+      margin-bottom: 2px;
+      font-family: var(--rtc-font-head);
+      font-weight: 700;
+    }
+
+    /* ── Partner Section ─────────────────────────────── */
+    .koop-partner-section {
+      padding: 80px 0;
+      background: var(--rtc-bg);
+    }
+
+    /* ── Partner Card ────────────────────────────────── */
+    .koop-partner-card {
+      background: var(--rtc-bg-card);
+      border: 1px solid var(--rtc-border);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      padding: 48px;
+    }
+    .koop-partner-card-accent {
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, #C00000, #8B0000);
+    }
+    .koop-partner-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .koop-logo-box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 28px 20px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 20px;
+    }
+    .koop-logo-box img {
+      width: 100%; max-width: 200px;
+      height: auto; display: block; margin: 0 auto;
+    }
+    .koop-badge-list {
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .koop-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: rgba(192,0,0,0.12);
+      border: 1px solid rgba(192,0,0,0.3);
+      font-size: 0.8rem; font-weight: 700;
+      font-family: var(--rtc-font-head);
+      color: #e88888;
+      letter-spacing: 0.3px;
+    }
+    .koop-badge-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--rtc-primary); flex-shrink: 0;
+    }
+
+    .koop-firm-name {
+      font-family: var(--rtc-font-head);
+      font-size: 1.8rem; font-weight: 900;
+      color: var(--rtc-text);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .koop-firm-sub {
+      font-size: 1rem; font-weight: 700;
+      color: var(--rtc-primary);
+      font-family: var(--rtc-font-head);
+      margin-bottom: 20px;
+    }
+    .koop-firm-desc {
+      font-size: 0.93rem; color: var(--rtc-text-2);
+      line-height: 1.8; margin-bottom: 32px;
+    }
+    .koop-firm-desc p + p { margin-top: 12px; }
+
+    .koop-leistungen-title {
+      font-family: var(--rtc-font-head);
+      font-size: 0.78rem; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--rtc-text-3);
+      margin-bottom: 14px;
+    }
+    .koop-leistungen-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 24px;
+    }
+    .koop-leistung-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.88rem; color: var(--rtc-text-2); line-height: 1.5;
+    }
+    .koop-leistung-check {
+      color: var(--rtc-primary);
+      font-weight: 900; font-size: 0.85rem;
+      flex-shrink: 0; margin-top: 1px;
+    }
+
+    /* ── Benefits Section ───────────────────────────── */
+    .koop-benefits-section {
+      padding: 80px 0;
+      background: var(--rtc-bg-2);
+    }
+    .koop-benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .koop-benefit-card {
+      background: var(--rtc-bg-card);
+      border: 1px solid var(--rtc-border);
+      border-radius: 16px;
+      padding: 32px 24px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .koop-benefit-card:hover {
+      border-color: rgba(192,0,0,0.35);
+      transform: translateY(-3px);
+    }
+    .koop-benefit-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: rgba(192,0,0,0.15);
+      border: 1px solid rgba(192,0,0,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+    }
+    .koop-benefit-card h3 {
+      font-family: var(--rtc-font-head);
+      font-size: 1rem; font-weight: 800;
+      color: var(--rtc-text);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .koop-benefit-card p {
+      font-size: 0.88rem;
+      color: var(--rtc-text-2);
+      line-height: 1.75;
+    }
+
+    /* ── CTA Banner ──────────────────────────────────── */
+    .koop-cta-section {
+      padding: 80px 0 96px;
+      background: var(--rtc-bg);
+    }
+    .koop-cta-banner {
+      background: linear-gradient(135deg, rgba(192,0,0,0.12) 0%, var(--rtc-bg-card) 100%);
+      border: 1px solid rgba(192,0,0,0.35);
+      border-radius: 20px;
+      padding: 56px 48px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 40px;
+      align-items: center;
+    }
+    .koop-cta-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 20px;
+      background: rgba(192,0,0,0.15);
+      border: 1px solid rgba(192,0,0,0.3);
+      font-size: 0.75rem; font-weight: 700;
+      font-family: var(--rtc-font-head);
+      color: #e08080;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .koop-cta-banner h2 {
+      font-family: var(--rtc-font-head);
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      font-weight: 900;
+      color: var(--rtc-text);
+      line-height: 1.2;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+    .koop-cta-banner h2 em {
+      font-style: normal; color: var(--rtc-primary);
+    }
+    .koop-cta-banner p {
+      font-size: 0.95rem; color: var(--rtc-text-2); line-height: 1.75;
+      max-width: 540px;
+    }
+    .koop-cta-actions {
+      display: flex; flex-direction: column; gap: 14px;
+      min-width: 220px; align-items: stretch;
+    }
+
+    /* ── Responsive ──────────────────────────────────── */
+    @media (max-width: 800px) {
+      .koop-intro-strip {
+        flex-direction: column; gap: 0;
+      }
+      .koop-intro-item {
+        border-right: none;
+        border-bottom: 1px solid var(--rtc-border);
+        padding: 16px 0;
+      }
+      .koop-intro-item:last-child { border-bottom: none; }
+
+      .koop-partner-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .koop-logo-box { max-width: 280px; }
+      .koop-leistungen-grid { grid-template-columns: 1fr; }
+
+      .koop-benefits-grid { grid-template-columns: 1fr; }
+
+      .koop-cta-banner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 40px 28px;
+      }
+      .koop-cta-actions {
+        flex-direction: row; flex-wrap: wrap; min-width: 0;
+      }
+    }
+    @media (max-width: 480px) {
+      .koop-partner-card { padding: 28px 20px; }
+      .koop-cta-banner { padding: 32px 20px; }
+      .koop-partner-section,
+      .koop-benefits-section,
+      .koop-cta-section { padding: 56px 0; }
+    }
+  </style>
+</head>
+<body class="rw-page">
+
+  {% include 'components/rw_nav.html' %}
+
+  <!-- HERO -->
+  <div class="rw-leistungen-hero">
+    <div class="rw-container">
+      <div class="rw-leistungen-hero-inner">
+        <div class="rw-breadcrumb">
+          <a href="/">Startseite</a>
+          <span class="rw-breadcrumb-sep">&rsaquo;</span>
+          <span>Kooperationen</span>
+        </div>
+        <div class="rw-section-badge" style="margin-bottom:16px;">Zertifizierte Partnerbetriebe</div>
+        <h1 class="rw-section-title" style="text-align:left;font-size:clamp(2rem,4vw,3rem);margin-bottom:14px;">
+          Unsere <em>Kooperationen</em> &amp; Partner
+        </h1>
+        <p style="font-size:1rem;color:var(--rtc-text-2);max-width:620px;line-height:1.8;">
+          RTC-Service arbeitet mit sorgf&auml;ltig ausgew&auml;hlten Fachpartnern zusammen &ndash;
+          zertifiziert, normgerecht und mit nachgewiesener Expertise f&uuml;r komplexe Projekte.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PARTNER-INTRO: 3-Punkte-Streifen -->
+  <div class="koop-intro">
+    <div class="rw-container">
+      <div class="koop-intro-strip" data-rw-reveal>
+        <div class="koop-intro-item">
+          <div class="koop-intro-check">&#10003;</div>
+          <div class="koop-intro-text">
+            <strong>L&uuml;ckenlose Qualit&auml;tskette</strong>
+            Vom Erstgespr&auml;ch bis zur Abnahme &ndash; gepr&uuml;fte Partner an jedem Schritt.
+          </div>
+        </div>
+        <div class="koop-intro-item">
+          <div class="koop-intro-check">&#10003;</div>
+          <div class="koop-intro-text">
+            <strong>Nur zertifizierte Fachbetriebe</strong>
+            Ausschlie&szlig;lich Partner mit nachgewiesener Zertifizierung und einschl&auml;giger Berufserfahrung.
+          </div>
+        </div>
+        <div class="koop-intro-item">
+          <div class="koop-intro-check">&#10003;</div>
+          <div class="koop-intro-text">
+            <strong>Privat &amp; Gewerbe in der Region</strong>
+            Gemeinsam stark f&uuml;r Auftraggeber im Gro&szlig;raum Wagh&auml;usel, Karlsruhe und Umgebung.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FSH GMBH PARTNER-KARTE -->
+  <section class="koop-partner-section">
+    <div class="rw-container">
+
+      <div class="rw-section-header" data-rw-reveal style="margin-bottom:40px;">
+        <div class="rw-section-badge">Highlight-Partner</div>
+        <h2 class="rw-section-title">Unser Partner f&uuml;r <em>Elektrotechnik &amp; Energie</em></h2>
+        <p style="color:var(--rtc-text-2);max-width:580px;margin:0 auto;font-size:0.95rem;line-height:1.75;">
+          F&uuml;r anspruchsvolle Elektroprojekte setzen wir auf einen gepr&uuml;ften Spezialisten mit
+          offizieller Netze BW-Zulassung.
+        </p>
+      </div>
+
+      <div class="koop-partner-card" data-rw-reveal>
+        <div class="koop-partner-card-accent"></div>
+
+        <div class="koop-partner-layout">
+
+          <!-- Logo + Badges (links) -->
+          <div class="koop-partner-logo-col">
+            <div class="koop-logo-box">
+              <img src="{% static 'images/fsh_gmbh_logo.jpeg' %}" alt="FSH GmbH Logo &ndash; Elektrotechnik &amp; Energiesysteme">
+            </div>
+            <div class="koop-badge-list">
+              <div class="koop-badge">
+                <span class="koop-badge-dot"></span>
+                Ingenieur-&Ouml;konom
+              </div>
+              <div class="koop-badge">
+                <span class="koop-badge-dot"></span>
+                Netze BW Installateur
+              </div>
+              <div class="koop-badge">
+                <span class="koop-badge-dot"></span>
+                VDE-normgerecht
+              </div>
+            </div>
+          </div>
+
+          <!-- Firmeninhalt (rechts) -->
+          <div class="koop-partner-info-col">
+            <div class="koop-firm-name">FSH GmbH</div>
+            <div class="koop-firm-sub">Elektrotechnik &amp; Energiesysteme</div>
+
+            <div class="koop-firm-desc">
+              <p>
+                FSH GmbH ist unser zertifizierter Partner f&uuml;r alle elektrotechnischen Aufgaben, die
+                besonderes Fachwissen erfordern. Gef&uuml;hrt von einem Ingenieur-&Ouml;konomen verbindet
+                FSH GmbH technische Tiefe mit wirtschaftlicher Planungskompetenz.
+              </p>
+              <p>
+                Als eingetragener Installateur im Netze BW Installateurverzeichnis ist FSH GmbH offiziell
+                berechtigt, Netzanschlussarbeiten, PV-Einspeiseantr&auml;ge und s&auml;mtliche
+                Elektroinstallationen im Versorgungsgebiet von EnBW&thinsp;/&thinsp;Netze BW
+                durchzuf&uuml;hren.
+              </p>
+              <p>
+                Diese Zulassung ist gesetzlich vorgeschrieben (AV-BEltV) und ein Qualit&auml;tsmerkmal,
+                das nur gepr&uuml;fte Fachbetriebe erf&uuml;llen &ndash; Ihr Schutz vor nicht
+                zugelassenen Ausf&uuml;hrungen.
+              </p>
+            </div>
+
+            <div class="koop-leistungen-title">Leistungsfelder</div>
+            <div class="koop-leistungen-grid">
+              <div class="koop-leistung-item">
+                <span class="koop-leistung-check">&#10003;</span>
+                <span>Netzanschl&uuml;sse &amp; Hausanschl&uuml;sse</span>
+              </div>
+              <div class="koop-leistung-item">
+                <span class="koop-leistung-check">&#10003;</span>
+                <span>PV-Anschluss &amp; Einspeiseantrag</span>
+              </div>
+              <div class="koop-leistung-item">
+                <span class="koop-leistung-check">&#10003;</span>
+                <span>Wallbox&thinsp;/&thinsp;E-Ladeinfrastruktur</span>
+              </div>
+              <div class="koop-leistung-item">
+                <span class="koop-leistung-check">&#10003;</span>
+                <span>W&auml;rmepumpen-Elektroinstallation</span>
+              </div>
+              <div class="koop-leistung-item">
+                <span class="koop-leistung-check">&#10003;</span>
+                <span>Komplexe Gewerbe- &amp; Industrieprojekte</span>
+              </div>
+              <div class="koop-leistung-item">
+                <span class="koop-leistung-check">&#10003;</span>
+                <span>Unterverteilungen &amp; Sicherungsanlagen</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WAS KUNDEN DAVON HABEN -->
+  <section class="koop-benefits-section">
+    <div class="rw-container">
+      <div class="rw-section-header" data-rw-reveal>
+        <div class="rw-section-badge">Ihr Vorteil</div>
+        <h2 class="rw-section-title">Was <em>Sie davon haben</em></h2>
+        <p style="color:var(--rtc-text-2);max-width:540px;margin:0 auto;font-size:0.95rem;line-height:1.75;">
+          Durch unsere Partnerschaft mit FSH GmbH profitieren Sie von offiziellen Zulassungen,
+          normgerechter Ausf&uuml;hrung und F&ouml;rderm&ouml;glichkeiten.
+        </p>
+      </div>
+
+      <div class="koop-benefits-grid">
+
+        <div class="koop-benefit-card" data-rw-reveal data-rw-delay="1">
+          <div class="koop-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="9.2" cy="10.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="14.8" cy="10.5" r="1.5" fill="currentColor" stroke="none"/><path d="M9.2 13.5v2.5M14.8 13.5v2.5"/><path d="M4 15h16"/></svg></div>
+          <h3>Netzanschluss-Kompetenz</h3>
+          <p>
+            Als eingetragener Netze BW-Installateur darf FSH GmbH alle Netzanschlussarbeiten legal
+            und versichert durchf&uuml;hren &ndash; von der Hausanschlusskasten-Erneuerung bis zum
+            PV-Einspeisepunkt.
+          </p>
+        </div>
+
+        <div class="koop-benefit-card" data-rw-reveal data-rw-delay="2">
+          <div class="koop-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7.5L10 22l10-12.5H13L13 2z"/></svg></div>
+          <h3>F&ouml;rder&shy;f&auml;hige Anlagen korrekt anmelden</h3>
+          <p>
+            PV-Systeme, Wallboxen und W&auml;rmepumpen werden korrekt nach VDE und Netze BW-Technischen
+            Anschlussbedingungen (TAB) installiert und beim Netzbetreiber angemeldet &ndash;
+            Voraussetzung f&uuml;r KfW- und BAFA-F&ouml;rderungen.
+          </p>
+        </div>
+
+        <div class="koop-benefit-card" data-rw-reveal data-rw-delay="3">
+          <div class="koop-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v1a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></div>
+          <h3>Ingenieur-&Ouml;konom Expertise</h3>
+          <p>
+            Die Doppelqualifikation als Ingenieur und &Ouml;konom erm&ouml;glicht nicht nur technisch
+            einwandfreie Ausf&uuml;hrung, sondern auch wirtschaftlich optimierte Planung &ndash;
+            besonders bei gr&ouml;&szlig;eren Projekten mit Kosten-Nutzen-Abw&auml;gung.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="koop-cta-section">
+    <div class="rw-container">
+      <div class="koop-cta-banner" data-rw-reveal>
+
+        <div class="koop-cta-text">
+          <div class="koop-cta-badge">Gemeinsam st&auml;rker</div>
+          <h2>Alles aus einer Hand<br>durch <em>gepr&uuml;fte Partner</em></h2>
+          <p>
+            RTC-Service koordiniert alle Gewerke &ndash; wenn Spezialwissen gefragt ist, holen wir
+            die besten Partner dazu. Sie haben einen Ansprechpartner, wir liefern das Ergebnis.
+          </p>
+        </div>
+
+        <div class="koop-cta-actions">
+          <a href="/anfrage/" class="rw-btn-primary rw-btn-lg">
+            Jetzt Projekt anfragen &rarr;
+          </a>
+          <a href="tel:+491727528254" class="rw-btn-outline rw-btn-lg">
+            &#9742; 0172 7528254
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  {% include 'components/rw_footer.html' %}
+  {% include 'components/rw_js.html' %}
+
+</body>
+</html>

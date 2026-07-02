@@ -1,0 +1,876 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="RTC-Service Wagh&auml;usel &ndash; Klimatechnik, Elektrotechnik, Brandmeldeanlagen, Video&uuml;berwachung, Heizung, Sanit&auml;r und Komplettsanierung. Professionell. Zuverl&auml;ssig. Schnell.">
+  <title>RTC-Service &ndash; Technik, Installation &amp; Modernisierung | Wagh&auml;usel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- 3D-Roboter (Spline): Verbindungen vorwaermen + Runtime/Szene vorladen -> schnellerer Start -->
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="preconnect" href="https://prod.spline.design" crossorigin>
+  <link rel="dns-prefetch" href="https://unpkg.com">
+  <link rel="dns-prefetch" href="https://prod.spline.design">
+  <link rel="modulepreload" href="https://unpkg.com/@splinetool/viewer@1.12.97/build/spline-viewer.js">
+  <link rel="preload" as="fetch" crossorigin href="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode">
+  <link rel="icon" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3e%3crect width='100' height='100' rx='14' fill='%23C00000'/%3e%3ctext y='.9em' font-size='52' font-family='Arial' font-weight='900' fill='white' x='6'%3eRTC%3c/text%3e%3c/svg%3e">
+  {% include 'components/rw_seo.html' with seo_title="RTC-Service - Technik, Installation und Modernisierung" seo_description="RTC-Service Waghäusel - Klimatechnik, Elektrotechnik, Brandmeldeanlagen, Heizung, Sanitär und Sanierung für Privat und Gewerbe." seo_path="/" %}
+  <link rel="stylesheet" href="{% static 'css/rtc.css' %}">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    /* &middot; Home-spezifische Styles &rsaquo;&rsaquo;&rsaquo;&rsaquo;&rsaquo;&rsaquo;? */
+    .hero-phone-strip{background:var(--rtc-primary);padding:10px 0;text-align:center}
+    .hero-phone-strip a{color:#fff;font-family:var(--rtc-font-head);font-weight:700;font-size:1rem;letter-spacing:.5px}
+    .hero-phone-strip a:hover{opacity:.85}
+
+    .trust-bar{background:#1A1A1A;padding:20px 0}
+    .trust-bar-inner{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;padding:0 24px}
+    .trust-stat{text-align:center;color:#fff}
+    .trust-stat-num{font-family:var(--rtc-font-head);font-weight:900;font-size:1.75rem;color:var(--rtc-primary);line-height:1}
+    .trust-stat-lbl{font-size:.78rem;color:#aaa;margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+
+    .services-section{background:var(--rtc-bg);padding:80px 0}
+    .services-intro{text-align:center;margin-bottom:56px}
+    .services-intro .badge{display:inline-block;background:rgba(192,0,0,.1);color:var(--rtc-primary);font-family:var(--rtc-font-head);font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:1.5px;padding:6px 16px;border-radius:99px;margin-bottom:16px}
+    .services-intro h2{font-family:var(--rtc-font-head);font-weight:900;font-size:clamp(1.8rem,3.5vw,2.6rem);color:var(--rtc-text);margin-bottom:12px}
+    .services-intro h2 em{color:var(--rtc-primary);font-style:normal}
+    .services-intro p{color:var(--rtc-text-2);font-size:1rem;max-width:560px;margin:0 auto}
+
+    .srv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    @media(max-width:1024px){.srv-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.srv-grid{grid-template-columns:1fr}}
+
+    .srv-card{background:var(--rtc-bg-card);border:1.5px solid var(--rtc-border);border-radius:14px;padding:28px 22px;text-align:center;transition:all .2s ease;cursor:default}
+    .srv-card:hover{border-color:var(--rtc-primary);box-shadow:0 6px 28px rgba(192,0,0,.12);transform:translateY(-3px)}
+    .srv-icon-wrap{width:64px;height:64px;border-radius:12px;background:rgba(192,0,0,.08);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.8rem;transition:background .2s;flex-shrink:0}
+    .srv-card:hover .srv-icon-wrap{background:rgba(192,0,0,.15)}
+    .srv-card h3{font-family:var(--rtc-font-head);font-weight:700;font-size:.92rem;color:var(--rtc-text);margin-bottom:8px;line-height:1.3}
+    .srv-card p{color:var(--rtc-text-2);font-size:.82rem;line-height:1.6}
+    .srv-card-link{display:inline-flex;align-items:center;gap:4px;color:var(--rtc-primary);font-weight:700;font-size:.82rem;margin-top:14px;border-bottom:2px solid transparent;transition:border-color .15s}
+    .srv-card-link:hover{border-color:var(--rtc-primary)}
+
+    .why-section{background:var(--rtc-bg-2);padding:80px 0}
+    .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}
+    @media(max-width:800px){.why-grid{grid-template-columns:1fr}}
+    .why-card{background:var(--rtc-bg-card);border:1px solid var(--rtc-border);border-radius:14px;padding:32px 28px;display:flex;gap:18px;align-items:flex-start;box-shadow:0 2px 12px rgba(0,0,0,.4)}
+    .why-icon{width:48px;height:48px;border-radius:10px;background:var(--rtc-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+    .why-card h3{font-family:var(--rtc-font-head);font-weight:700;font-size:1rem;color:var(--rtc-text);margin-bottom:6px}
+    .why-card p{color:var(--rtc-text-2);font-size:.88rem;line-height:1.65}
+
+    .process-section{background:var(--rtc-bg);padding:80px 0}
+    .process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;position:relative}
+    @media(max-width:800px){.process-steps{grid-template-columns:repeat(2,1fr);gap:24px}}
+    @media(max-width:480px){.process-steps{grid-template-columns:1fr}}
+    .process-step{text-align:center;padding:0 16px;position:relative}
+    .process-step:not(:last-child)::after{content:"";position:absolute;top:32px;right:-1px;width:2px;height:2px;background:transparent;box-shadow:none}
+    .step-num{width:64px;height:64px;border-radius:50%;background:var(--rtc-primary);color:#fff;font-family:var(--rtc-font-head);font-weight:900;font-size:1.5rem;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;position:relative;z-index:1}
+    .step-title{font-family:var(--rtc-font-head);font-weight:700;font-size:.95rem;color:var(--rtc-text);margin-bottom:8px}
+    .step-desc{color:var(--rtc-text-2);font-size:.84rem;line-height:1.6}
+
+    .contact-strip{background:var(--rtc-bg-2);padding:64px 0;border-top:1px solid var(--rtc-border)}
+    .contact-strip-inner{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+    .contact-strip-text h2{font-family:var(--rtc-font-head);font-weight:900;font-size:clamp(1.4rem,2.5vw,2rem);color:var(--rtc-text);margin-bottom:8px}
+    .contact-strip-text p{color:var(--rtc-text-2);font-size:.95rem}
+    .contact-strip-actions{display:flex;gap:14px;flex-wrap:wrap;flex-shrink:0}
+    .btn-phone{display:inline-flex;align-items:center;gap:8px;background:var(--rtc-primary);color:#fff;font-family:var(--rtc-font-head);font-weight:800;font-size:1.05rem;padding:14px 28px;border-radius:8px;transition:all .2s}
+    .btn-phone:hover{background:var(--rtc-primary-dark);transform:translateY(-1px);box-shadow:0 6px 20px rgba(192,0,0,.25)}
+    .btn-email{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--rtc-primary);border:2px solid var(--rtc-primary);font-family:var(--rtc-font-head);font-weight:700;font-size:1rem;padding:13px 24px;border-radius:8px;transition:all .2s}
+    .btn-email:hover{background:rgba(192,0,0,.05);transform:translateY(-1px)}
+
+    .cta-banner{background:var(--rtc-primary);padding:64px 0}
+    .cta-banner-inner{text-align:center}
+    .cta-banner h2{font-family:var(--rtc-font-head);font-weight:900;font-size:clamp(1.6rem,3vw,2.4rem);color:#fff;margin-bottom:12px}
+    .cta-banner p{color:rgba(255,255,255,.85);font-size:1rem;margin-bottom:32px}
+    .cta-banner-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+    .cta-btn-white{display:inline-block;background:#fff;color:var(--rtc-primary);font-family:var(--rtc-font-head);font-weight:800;font-size:1rem;padding:14px 32px;border-radius:8px;transition:all .2s}
+    .cta-btn-white:hover{background:#f0f0f0;transform:translateY(-1px)}
+    .cta-btn-outline{display:inline-block;border:2px solid rgba(255,255,255,.7);color:#fff;font-family:var(--rtc-font-head);font-weight:700;font-size:1rem;padding:12px 28px;border-radius:8px;transition:all .2s}
+    .cta-btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+
+    .partner-strip{background:#141414;border-top:1px solid rgba(255,255,255,0.08);border-bottom:1px solid rgba(255,255,255,0.08);padding:24px 0}
+    .partner-strip-inner{display:flex;align-items:center;gap:28px;flex-wrap:wrap;justify-content:space-between}
+    .partner-strip-label{display:flex;flex-direction:column;gap:4px;flex-shrink:0}
+    .partner-strip-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--rtc-font-head);font-weight:700;font-size:.68rem;text-transform:uppercase;letter-spacing:1.2px;color:#C00000;background:rgba(192,0,0,.12);border:1px solid rgba(192,0,0,.3);padding:3px 10px;border-radius:99px;width:fit-content}
+    .partner-strip-text{font-size:.82rem;color:var(--rtc-text-3);font-family:var(--rtc-font-body)}
+    .partner-strip-card{display:flex;align-items:center;gap:16px;background:var(--rtc-bg-card);border:1px solid var(--rtc-border);border-radius:12px;padding:12px 20px;text-decoration:none;transition:all .18s;flex:1;max-width:420px}
+    .partner-strip-card:hover{border-color:rgba(192,0,0,.5);box-shadow:0 4px 20px rgba(192,0,0,.15);transform:translateY(-1px)}
+    .partner-logo-wrap{background:#fff;border-radius:8px;padding:6px 12px;flex-shrink:0}
+    .partner-logo-img{height:36px;width:auto;max-width:90px;display:block;object-fit:contain}
+    .partner-strip-name{font-family:var(--rtc-font-head);font-weight:800;font-size:.9rem;color:var(--rtc-text)}
+    .partner-strip-sub{font-size:.74rem;color:var(--rtc-text-3);margin-top:2px}
+    .partner-strip-tag{flex-shrink:0;font-family:var(--rtc-font-head);font-weight:700;font-size:.72rem;color:#C00000;background:rgba(192,0,0,.1);border:1px solid rgba(192,0,0,.3);padding:4px 10px;border-radius:99px}
+    .partner-strip-more{flex-shrink:0;font-family:var(--rtc-font-head);font-weight:700;font-size:.82rem;color:var(--rtc-text-3);text-decoration:none;white-space:nowrap;transition:color .15s}
+    .partner-strip-more:hover{color:var(--rtc-primary)}
+    @media(max-width:700px){.partner-strip-inner{gap:16px}.partner-strip-more{display:none}.partner-strip-card{max-width:100%;flex:1}}
+    @media(max-width:480px){.partner-strip-inner{flex-direction:column;align-items:flex-start}.partner-strip-card{width:100%;max-width:none}}
+
+    /* Schnellkontakt */
+    .schnell-section{background:var(--rtc-bg-2);padding:44px 0;border-bottom:1px solid var(--rtc-border)}
+    .schnell-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media(max-width:700px){
+      .schnell-section{padding:26px 0}
+      /* Untereinander statt nebeneinander -> ragt nicht mehr aus der Mobil-Ansicht */
+      .schnell-grid{grid-template-columns:1fr;gap:11px}
+      .schnell-card{display:grid;grid-template-columns:auto 1fr;grid-template-areas:'i t' 'i v' 'i s';column-gap:15px;align-items:center;text-align:left;padding:15px 18px;border-radius:12px}
+      .schnell-icon{grid-area:i;align-self:center;margin-bottom:0;font-size:0;line-height:0}
+      .schnell-icon svg{width:30px;height:30px}
+      .schnell-title{grid-area:t;font-size:.66rem;margin-bottom:1px}
+      .schnell-val{grid-area:v;font-size:1.05rem}
+      .schnell-sub{grid-area:s;font-size:.72rem;margin-top:1px}
+    }
+    @media(max-width:400px){
+      .schnell-grid{gap:9px}
+      .schnell-card{padding:13px 15px}
+      .schnell-icon svg{width:26px;height:26px}
+      .schnell-val{font-size:1rem}
+      .schnell-sub{display:none}
+    }
+    .schnell-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 20px;border-radius:16px;text-decoration:none;transition:all .2s ease}
+    .schnell-icon{font-size:2.2rem;margin-bottom:14px;line-height:1}
+    .schnell-title{font-family:var(--rtc-font-head);font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;opacity:.75}
+    .schnell-val{font-family:var(--rtc-font-head);font-weight:900;font-size:1.15rem;margin-bottom:4px;line-height:1.2}
+    .schnell-sub{font-size:.78rem;opacity:.65;margin-top:2px}
+    .schnell-phone{background:rgba(192,0,0,.14);border:1.5px solid rgba(192,0,0,.3);color:#ffcccc}
+    .schnell-phone .schnell-val{color:#ffaaaa;font-size:1.25rem}
+    .schnell-phone:hover{background:rgba(192,0,0,.24);border-color:#C00000;transform:translateY(-4px);box-shadow:0 10px 28px rgba(192,0,0,.25);color:#ffcccc}
+    .schnell-wa{background:rgba(37,211,102,.12);border:1.5px solid rgba(37,211,102,.28);color:#b8f5d4}
+    .schnell-wa .schnell-icon{color:#25d366}
+    .schnell-wa .schnell-val{color:#4ade80;font-size:1.05rem}
+    .schnell-wa:hover{background:rgba(37,211,102,.2);border-color:#25d366;transform:translateY(-4px);box-shadow:0 10px 28px rgba(37,211,102,.2);color:#b8f5d4}
+    .schnell-form{background:var(--rtc-bg-card);border:1.5px solid var(--rtc-border);color:var(--rtc-text-2)}
+    .schnell-form .schnell-val{color:var(--rtc-primary);font-size:1.05rem}
+    .schnell-form:hover{border-color:rgba(192,0,0,.4);transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,.35);color:var(--rtc-text-2)}
+    .ref-teaser{background:var(--rtc-bg);padding:72px 0}
+    .ref-teaser-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+    @media(max-width:900px){.ref-teaser-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){.ref-teaser-grid{grid-template-columns:1fr}}
+    .ref-mini{background:var(--rtc-bg-card);border:1px solid var(--rtc-border);border-radius:14px;padding:20px 18px;position:relative;overflow:hidden}
+    .ref-mini::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:#C00000}
+    .ref-mini-stars{color:#f59e0b;font-size:.85rem;margin-bottom:10px}
+    .ref-mini-text{font-size:.85rem;color:var(--rtc-text-2);line-height:1.7;font-style:italic;margin-bottom:12px}
+    .ref-mini-name{font-family:var(--rtc-font-head);font-weight:700;font-size:.8rem;color:var(--rtc-text)}
+    .ref-mini-tag{font-size:.7rem;color:#C00000;margin-top:4px}
+    .ref-teaser-more{text-align:center;margin-top:36px}
+
+    /* &rsaquo; 3D-ROBOTER HERO &rsaquo; */
+    .rtc-robot-stage{position:relative;width:100%;max-width:380px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;margin:0 auto}
+    @media(max-width:1100px){.rtc-robot-stage{max-width:330px}}
+    /* Mobile: Roboter sichtbar machen (ueberschreibt rtc.css .rw-hero-visual{display:none}) + verkleinern */
+    @media(max-width:767px){
+      .rw-hero-visual{display:flex;margin-top:8px}
+      .rtc-robot-stage{max-width:260px}
+    }
+    @media(max-width:380px){
+      .rtc-robot-stage{max-width:220px}
+    }
+    /* Laptop/Desktop: Hero kompakter -> Ueberschrift + Roboter sofort komplett oben sichtbar (kein erzwungenes 100vh) */
+    @media(min-width:768px){
+      .rw-hero{min-height:auto;padding-top:80px;padding-bottom:40px;align-items:flex-start}
+      .rw-hero-inner{padding-top:16px;padding-bottom:16px}
+    }
+    .rtc-robot-glow{position:absolute;inset:7%;border-radius:50%;background:radial-gradient(circle at 50% 46%,rgba(192,0,0,.38) 0%,rgba(192,0,0,.12) 34%,transparent 68%);filter:blur(10px);z-index:0;animation:rtcGlowPulse 5s ease-in-out infinite}
+    @keyframes rtcGlowPulse{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+    .rtc-robot-ring{position:absolute;inset:3%;border-radius:50%;z-index:0;border:1px solid rgba(192,0,0,.28);box-shadow:inset 0 0 50px rgba(192,0,0,.12),0 0 22px rgba(192,0,0,.10);animation:rtcRingPulse 4.5s ease-in-out infinite}
+    @keyframes rtcRingPulse{0%,100%{opacity:.5;transform:scale(.99)}50%{opacity:.9;transform:scale(1.01)}}
+    @keyframes rtcSpin{to{transform:rotate(360deg)}}
+    .rtc-robot-canvas{position:absolute;inset:0;z-index:2;border-radius:24px;overflow:hidden}
+    .rtc-robot-canvas spline-viewer{width:100%;height:100%;display:block}
+    .rtc-robot-loader{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:4;transition:opacity .45s ease}
+    .rtc-robot-loader.hide{opacity:0;pointer-events:none}
+    .rtc-spinner{width:42px;height:42px;border-radius:50%;border:3px solid rgba(192,0,0,.2);border-top-color:#C00000;animation:rtcSpin .8s linear infinite}
+    .rtc-robot-loadtxt{font-family:var(--rtc-font-head);font-size:.72rem;font-weight:700;letter-spacing:.05em;color:var(--rtc-text-2);text-transform:uppercase}
+    /* Interaktive Sprechblase */
+    .rtc-robot-stage{cursor:pointer}
+    .rtc-bubble{position:absolute;left:50%;top:1%;transform:translate(-50%,-8px) scale(.92);z-index:9;max-width:min(260px,84%);padding:11px 15px;border-radius:16px 16px 16px 5px;background:#fff;color:#1a1a1a;font-family:var(--rtc-font-head);font-weight:600;font-size:.82rem;line-height:1.4;box-shadow:0 14px 36px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s ease,transform .4s cubic-bezier(.34,1.56,.64,1);text-align:center}
+    .rtc-bubble.show{opacity:1;transform:translate(-50%,0) scale(1)}
+    .rtc-bubble::after{content:"";position:absolute;left:26px;bottom:-6px;width:13px;height:13px;background:#fff;transform:rotate(45deg)}
+    .rtc-hint{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);z-index:9;display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:rgba(192,0,0,.94);color:#fff;font-family:var(--rtc-font-head);font-weight:700;font-size:.7rem;letter-spacing:.03em;box-shadow:0 8px 22px rgba(192,0,0,.4);opacity:0;pointer-events:none;transition:opacity .4s ease;white-space:nowrap}
+    .rtc-hint::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:rw-pulse 1.4s ease-in-out infinite}
+    .rtc-hint.show{opacity:1;animation:rtcHintFloat 2.4s ease-in-out infinite}
+    @keyframes rtcHintFloat{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-4px)}}
+    @media(prefers-reduced-motion:reduce){.rtc-hint.show{animation:none}}
+    /* Mobile: Button-artiger "Drueck mich" unter dem Roboter */
+    /* Roboter + Button vertikal stapeln -> Button sauber UNTER dem Roboter */
+    .rw-hero-visual{flex-direction:column}
+    .rtc-tap-btn{display:none;width:fit-content;margin:18px auto 0;align-items:center;gap:8px;padding:12px 26px;border-radius:99px;border:none;background:linear-gradient(135deg,#C00000,#8B0000);color:#fff;font-family:var(--rtc-font-head);font-weight:800;font-size:.88rem;letter-spacing:.02em;box-shadow:0 8px 22px rgba(192,0,0,.4);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+    .rtc-tap-btn::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+    .rtc-tap-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(192,0,0,.5);animation-play-state:paused}
+    .rtc-tap-btn:active{transform:translateY(0)}
+    @keyframes rtcTapPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+    .rtc-robot-stage.chat-on + .rtc-tap-btn{display:flex;animation:rtcTapPulse 2s ease-in-out infinite}
+    .rtc-hint{display:none}
+    @media(prefers-reduced-motion:reduce){.rtc-tap-btn{animation:none!important}}
+    /* Mobile: 3D-Kipp-Reveals abflachen -> nichts wirkt gekippt/abgeschnitten */
+    @media(max-width:767px){
+      html.js [data-rise-3d] > *{transform:translateY(16px)}
+    }
+    /* Desktop/Tablet: Aussenspalten der Grids fliegen von der Seite rein */
+    @media(min-width:768px){
+      html.js [data-rise-group] > *.rise-l,html.js [data-rise-3d] > *.rise-l{transform:translateX(-34px) translateY(10px)}
+      html.js [data-rise-group] > *.rise-r,html.js [data-rise-3d] > *.rise-r{transform:translateX(34px) translateY(10px)}
+      html.js [data-rise-group] > *.in,html.js [data-rise-3d] > *.in{transform:none}
+    }
+    .rtc-robot-fallback{position:absolute;inset:0;z-index:7;display:none;align-items:center;justify-content:center}
+    .rtc-robot-stage.fallback .rtc-robot-fallback{display:flex}
+    .rtc-robot-stage.fallback .rtc-robot-canvas,.rtc-robot-stage.fallback .rtc-robot-ring,.rtc-robot-stage.fallback .rtc-robot-glow{display:none}
+    @media(prefers-reduced-motion:reduce){.rtc-robot-glow,.rtc-robot-ring{animation:none}}
+
+    /* &rsaquo; Schnelle Scroll-Reveals (scoped) &rsaquo; */
+    html.js [data-rise],html.js [data-rise-group] > *{opacity:0;transform:translateY(26px) scale(.99)}
+    html.js [data-rise].in,html.js [data-rise-group] > *.in{opacity:1;transform:none}
+    @media(prefers-reduced-motion:reduce){html.js [data-rise],html.js [data-rise-group] > *{opacity:1!important;transform:none!important}}
+
+    /* &rsaquo; 3D-TIEFE UNTERE SEKTIONEN &rsaquo; */
+    /* Karten kippen beim Eintritt perspektivisch nach oben in Position (muss NACH den Reveal-Regeln stehen) */
+    html.js [data-rise-3d]{perspective:1300px}
+    html.js [data-rise-3d] > *{opacity:0;transform:translateY(26px) rotateX(6deg) scale(.985);transform-origin:50% 100%}
+    html.js [data-rise-3d] > *.in{opacity:1;transform:none}
+    @media(prefers-reduced-motion:reduce){html.js [data-rise-3d] > *{opacity:1!important;transform:none!important}}
+
+    /* Magnetischer 3D-Tilt fuer untere Karten (per JS, hier nur Transition + 3D-Kontext) */
+    .process-step,.ref-mini{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d}
+    .ref-mini{will-change:transform}
+
+    /* Ablauf: leuchtende Verbindungslinie zwischen den Schritten (Tiefe/Fluss) */
+    @media(min-width:801px){
+      .process-steps{position:relative}
+      .process-steps::before{content:"";position:absolute;top:32px;left:12.5%;right:12.5%;height:2px;z-index:0;background:linear-gradient(90deg,transparent,rgba(192,0,0,.55) 20%,rgba(245,158,11,.45) 50%,rgba(192,0,0,.55) 80%,transparent);box-shadow:0 0 12px rgba(192,0,0,.35)}
+    }
+
+    /* CTA-Banner: rezessierender Tech-Grid-Boden als 3D-Finish */
+    .cta-banner{position:relative;overflow:hidden;isolation:isolate}
+    .cta-banner-inner{position:relative;z-index:2}
+    .cta-banner::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 50% 135%,rgba(255,255,255,.28),transparent 55%);pointer-events:none}
+    .cta-banner::after{content:"";position:absolute;left:-25%;right:-25%;bottom:0;height:62%;z-index:1;background-image:linear-gradient(rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.22) 1px,transparent 1px);background-size:44px 44px;transform:perspective(320px) rotateX(62deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,#000 5%,transparent 80%);mask-image:linear-gradient(to top,#000 5%,transparent 80%);animation:ctaFloor 7s linear infinite;pointer-events:none}
+    @keyframes ctaFloor{to{background-position:0 44px}}
+    @media(prefers-reduced-motion:reduce){.cta-banner::after{animation:none}}
+  </style>
+</head>
+<body class="rw-page">
+
+  {% include 'components/rw_nav.html' %}
+
+  <!-- &rsaquo; HERO &rsaquo; -->
+  <section class="rw-hero" id="hero">
+    <div class="rw-hero-bg"></div>
+    <div class="rw-hero-grid"></div>
+    <!-- Floating spark particles (CSS-animated, aria-hidden) -->
+    <div class="rw-hero-sparks" aria-hidden="true">
+      <span class="rw-sp" style="left:7%;top:22%;--dur:5.2s;--delay:0s;font-size:1.1rem">&#9889;</span>
+      <span class="rw-sp" style="left:87%;top:18%;--dur:6.5s;--delay:-2.1s;font-size:.75rem">&#9889;</span>
+      <span class="rw-sp" style="left:18%;top:68%;--dur:4.8s;--delay:-1s;font-size:.9rem">&#9889;</span>
+      <span class="rw-sp" style="left:76%;top:62%;--dur:7s;--delay:-3.2s;font-size:1.25rem">&#9889;</span>
+      <span class="rw-sp" style="left:52%;top:12%;--dur:5.8s;--delay:-4s;font-size:.8rem">&#9889;</span>
+      <span class="rw-sp" style="left:93%;top:44%;--dur:4.5s;--delay:-.6s;font-size:1rem">&#9889;</span>
+      <span class="rw-sp" style="left:4%;top:52%;--dur:6.2s;--delay:-3.7s;font-size:.7rem">&#9889;</span>
+      <span class="rw-sp" style="left:63%;top:78%;--dur:5.5s;--delay:-1.8s;font-size:.88rem">&#9889;</span>
+      <span class="rw-sp" style="left:38%;top:85%;--dur:4.2s;--delay:-2.6s;font-size:.65rem">&#9889;</span>
+    </div>
+    <div class="rw-hero-inner">
+      <div>
+        <div class="rw-hero-badge">
+          <span class="rw-badge-dot"></span>
+          Fachbetrieb in Wagh&auml;usel &middot; Privat &amp; Gewerbe
+        </div>
+        <h1>
+          Ihr Partner f&uuml;r<br>
+          <em>Technik, Installation</em><br>
+          &amp; Modernisierung.
+        </h1>
+        <p class="rw-hero-sub">
+          Klimatechnik, Elektro, Sicherheit, Heizung, Sanit&auml;r und Sanierung &ndash;
+          <strong>alles aus einer Hand</strong>, fachgerecht und termingerecht.
+        </p>
+        <div class="rw-hero-actions">
+          <a href="tel:+491727528254" class="rw-btn-primary">&#128222;&nbsp; 0172 7528254</a>
+          <a href="https://wa.me/491727528254" target="_blank" rel="noopener" class="rw-btn-wa">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </a>
+          <a href="/anfrage/" class="rw-btn-outline-hero">Anfragen &rarr;</a>
+        </div>
+        <div class="rw-hero-trust">
+          <div class="rw-trust-item"><span class="rw-trust-icon">&#10003;</span><span class="rw-trust-text">Fachgerecht nach Norm</span></div>
+          <div class="rw-trust-item"><span class="rw-trust-icon">&#10003;</span><span class="rw-trust-text">Schnelle Umsetzung</span></div>
+          <div class="rw-trust-item"><span class="rw-trust-icon">&#10003;</span><span class="rw-trust-text">Alles aus einer Hand</span></div>
+          <div class="rw-trust-item"><span class="rw-trust-icon">&#10003;</span><span class="rw-trust-text">Privat &amp; Gewerbe</span></div>
+        </div>
+      </div>
+      <div class="rw-hero-visual">
+        <div class="rtc-robot-stage" id="rtcRobotStage" data-spline="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode">
+          <div class="rtc-robot-glow" aria-hidden="true"></div>
+          <div class="rtc-robot-ring" aria-hidden="true"></div>
+
+          <!-- 3D-Roboter (Spline) wird per JS nur auf Desktop eingeh&auml;ngt -->
+          <div class="rtc-robot-canvas" id="rtcRobotCanvas" aria-hidden="true">
+            <div class="rtc-robot-loader" id="rtcRobotLoader">
+              <span class="rtc-spinner"></span>
+              <span class="rtc-robot-loadtxt">3D-Assistent wird geladen&hellip;</span>
+            </div>
+          </div>
+
+          <!-- Interaktive Sprechblase + einladender Hinweis (erscheinen erst wenn Roboter geladen) -->
+          <div class="rtc-bubble" id="rtcBubble" aria-live="polite"></div>
+          <div class="rtc-hint" id="rtcHint" aria-hidden="true">Tipp mich an</div>
+
+          <!-- Fallback bei fehlendem WebGL / Ladefehler -->
+          <div class="rtc-robot-fallback">
+            <div class="rw-logo-card" style="padding:32px;text-align:center;">
+              <img src="{% static 'images/rtc_logo.jpg' %}" alt="RTC-Service Logo" style="height:140px;width:auto;max-width:220px;object-fit:contain;margin:0 auto 20px;display:block;border-radius:8px;">
+              <div class="rw-logo-company" style="font-size:1.25rem;">RTC<span>-Service</span></div>
+              <div class="rw-logo-tagline">Technik &middot; Installation &middot; Modernisierung</div>
+              <div class="rw-logo-stats" style="margin-top:20px;">
+                <div class="rw-stat-mini"><div class="rw-stat-mini-val">8+</div><div class="rw-stat-mini-lbl">Leistungen</div></div>
+                <div class="rw-stat-mini"><div class="rw-stat-mini-val">1x</div><div class="rw-stat-mini-lbl">Aus einer Hand</div></div>
+                <div class="rw-stat-mini"><div class="rw-stat-mini-val">0&euro;</div><div class="rw-stat-mini-lbl">Versteckte Kosten</div></div>
+                <div class="rw-stat-mini"><div class="rw-stat-mini-val">100%</div><div class="rw-stat-mini-lbl">Fachbetrieb</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Mobile: Button-artiger Hinweis unter dem Roboter -->
+        <button class="rtc-tap-btn" id="rtcTapBtn" type="button">Dr&uuml;ck mich</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- &rsaquo; TICKER TAPE &rsaquo; -->
+  <div class="rtc-ticker" aria-hidden="true">
+    <div class="rtc-ticker-track">
+      <span class="rtc-tick-item">&#9889; Klimatechnik</span><span class="rtc-tick-sep">&middot;</span>
+      <span class="rtc-tick-item">&#9889; Elektrotechnik</span><span class="rtc-tick-sep">&middot;</span>
+      <span class="rtc-tick-item">&#9889; Photovoltaik</span><span class="rtc-tick-sep">&middot;</span>
+      <span class="rtc-tick-item">&#9889; Brandmeldeanlagen</span><span class="rtc-tick-sep">&middot;</span>
+      <span class="rtc-tick-item">&#9889; Video&uuml;berwachung</span><span class="rtc-tick-sep">&middot;</span>
+      <span class="rtc-tick-item">&#9889; Heizung &amp; Sanit&auml;r</span><span class="rtc-tick-sep">&middot;</span>
+      <span class="rtc-tick-item">&#9889; Wallbox / E-Auto</span><span class="rtc-tick-sep">&middot;</span>
+      <span class="rtc-tick-item">&#9889; K&auml;ltetechnik</span><span class="rtc-tick-sep">&middot;</span>
+      <span class="rtc-tick-item">&#9889; Komplettsanierung</span><span class="rtc-tick-sep">&middot;</span>
+      <!-- Duplikat für nahtlosen Loop -->
+      <span class="rtc-tick-item">&#9889; Klimatechnik</span><span class="rtc-tick-sep">&middot;</span>
+      <span class="rtc-tick-item">&#9889; Elektrotechnik</span><span class="rtc-tick-sep">&middot;</span>
+      <span class="rtc-tick-item">&#9889; Photovoltaik</span><span class="rtc-tick-sep">&middot;</span>
+      <span class="rtc-tick-item">&#9889; Brandmeldeanlagen</span><span class="rtc-tick-sep">&middot;</span>
+      <span class="rtc-tick-item">&#9889; Video&uuml;berwachung</span><span class="rtc-tick-sep">&middot;</span>
+      <span class="rtc-tick-item">&#9889; Heizung &amp; Sanit&auml;r</span><span class="rtc-tick-sep">&middot;</span>
+      <span class="rtc-tick-item">&#9889; Wallbox / E-Auto</span><span class="rtc-tick-sep">&middot;</span>
+      <span class="rtc-tick-item">&#9889; K&auml;ltetechnik</span><span class="rtc-tick-sep">&middot;</span>
+      <span class="rtc-tick-item">&#9889; Komplettsanierung</span><span class="rtc-tick-sep">&middot;</span>
+    </div>
+  </div>
+
+  <!-- &rsaquo; TRUST BAR &rsaquo; -->
+  <div class="trust-bar">
+    <div class="trust-bar-inner">
+      <div class="trust-stat">
+        <div class="trust-stat-num rtc-counter" data-count="8" data-suffix="+">8+</div>
+        <div class="trust-stat-lbl">Leistungsbereiche</div>
+      </div>
+      <div class="trust-stat">
+        <div class="trust-stat-num">&#10003;</div>
+        <div class="trust-stat-lbl">Fachgerecht nach VDE&thinsp;/&thinsp;DIN</div>
+      </div>
+      <div class="trust-stat">
+        <div class="trust-stat-num rtc-counter" data-count="100" data-suffix="%">100%</div>
+        <div class="trust-stat-lbl">Alles aus einer Hand</div>
+      </div>
+      <div class="trust-stat">
+        <div class="trust-stat-num rtc-counter" data-count="0" data-suffix="€">0&euro;</div>
+        <div class="trust-stat-lbl">Versteckte Kosten</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ▸ SCHNELLKONTAKT ▸ -->
+  <section class="schnell-section">
+    <div class="rw-container">
+      <div class="schnell-grid" data-rise-group>
+
+        <a href="tel:+491727528254" class="schnell-card schnell-phone">
+          <div class="schnell-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.35 10.7a19.79 19.79 0 01-3.07-8.67A2 2 0 012.27 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+          </div>
+          <div class="schnell-title">Jetzt anrufen</div>
+          <div class="schnell-val">0172 7528254</div>
+          <div class="schnell-sub">Mo&ndash;Sa &middot; 7&ndash;19 Uhr &middot; kostenlos</div>
+        </a>
+
+        <a href="https://wa.me/491727528254" target="_blank" rel="noopener" class="schnell-card schnell-wa">
+          <div class="schnell-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </div>
+          <div class="schnell-title">WhatsApp</div>
+          <div class="schnell-val">Direkt schreiben</div>
+          <div class="schnell-sub">Schnelle Antwort &middot; 7 Tage</div>
+        </a>
+
+        <a href="/anfrage/" class="schnell-card schnell-form">
+          <div class="schnell-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+              <path d="M14 2v6h6"/>
+              <path d="M8 13h8M8 17h5"/>
+              <circle cx="17" cy="17" r="3" fill="currentColor" stroke="none" opacity=".3"/>
+              <path d="M16 17h2M17 16v2"/>
+            </svg>
+          </div>
+          <div class="schnell-title">Kontaktformular</div>
+          <div class="schnell-val">Anfrage stellen</div>
+          <div class="schnell-sub">Angebot binnen 24 Stunden</div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- &rsaquo; LEISTUNGEN GRID &rsaquo; -->
+  <section class="services-section" id="leistungen">
+    <div class="rw-container">
+      <div class="services-intro" data-rise>
+        <div class="badge">Unsere Leistungen</div>
+        <h2>Was wir f&uuml;r Sie tun k&ouml;nnen</h2>
+        <p>Vom Erstgespr&auml;ch bis zur Fertigstellung &ndash; wir &uuml;bernehmen alle Gewerke und liefern saubere Arbeit.</p>
+      </div>
+      <div class="srv-grid" data-rise-group data-rise-3d>
+
+        <div class="srv-card">
+          <div class="srv-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="7" width="22" height="10" rx="2.5"/><path d="M5 12h14"/><circle cx="8" cy="12" r=".8" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r=".8" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r=".8" fill="currentColor" stroke="none"/><path d="M7 17l-2 3M12 17v3M17 17l2 3"/><path d="M5 7V5.5A1.5 1.5 0 016.5 4h11A1.5 1.5 0 0119 5.5V7"/></svg></div>
+          <h3>Klimatechnik &amp; Service</h3>
+          <p>Montage, Wartung und Reparatur von Klimaanlagen f&uuml;r Privat und Gewerbe</p>
+          <a href="/dienstleistungen/#klima" class="srv-card-link">Mehr erfahren &rarr;</a>
+        </div>
+
+        <div class="srv-card">
+          <div class="srv-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="9.2" cy="10.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="14.8" cy="10.5" r="1.5" fill="currentColor" stroke="none"/><path d="M9.2 13.5v2.5M14.8 13.5v2.5"/><path d="M4 15h16"/></svg></div>
+          <h3>Elektrotechnik &amp; Installation</h3>
+          <p>Fachgerechte Elektroinstallationen nach VDE-Norm f&uuml;r Neubau und Sanierung</p>
+          <a href="/dienstleistungen/#elektro" class="srv-card-link">Mehr erfahren &rarr;</a>
+        </div>
+
+        <div class="srv-card">
+          <div class="srv-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/><path d="M12 2v3"/><circle cx="12" cy="2.5" r=".5" fill="currentColor" stroke="none"/></svg></div>
+          <h3>Brandmelde- &amp; Alarmanlagen</h3>
+          <p>Planung, Installation und Wartung nach DIN 14675 und aktuellen Normen</p>
+          <a href="/dienstleistungen/#sicherheit" class="srv-card-link">Mehr erfahren &rarr;</a>
+        </div>
+
+        <div class="srv-card">
+          <div class="srv-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="8" width="14" height="8" rx="2"/><path d="M15 10.5l7-3.5v10l-7-3.5"/><circle cx="8" cy="12" r="2.5"/><circle cx="8" cy="12" r=".8" fill="currentColor" stroke="none"/></svg></div>
+          <h3>Video&uuml;berwachung &amp; Sicherheit</h3>
+          <p>IP-Kamerasysteme und Zutrittskontrolle f&uuml;r Privatgeb&auml;ude und Gewerbe</p>
+          <a href="/dienstleistungen/#sicherheit" class="srv-card-link">Mehr erfahren &rarr;</a>
+        </div>
+
+        <div class="srv-card">
+          <div class="srv-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 13v-2M10 13V9M14 13V9M18 13v-2"/><path d="M5.5 9Q6.5 7.5 5.5 6M9.5 8Q10.5 6 9.5 4.5M14.5 8Q15.5 6 14.5 4.5M18.5 9Q19.5 7.5 18.5 6"/></svg></div>
+          <h3>Heizungsinstallation &amp; Wartung</h3>
+          <p>Moderne Heizungsanlagen: Gas, &Ouml;l, W&auml;rmepumpe &ndash; Installation und Service</p>
+          <a href="/dienstleistungen/#heizung" class="srv-card-link">Mehr erfahren &rarr;</a>
+        </div>
+
+        <div class="srv-card">
+          <div class="srv-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c0 0-7 6.5-7 11.5a7 7 0 0014 0C19 8.5 12 2 12 2z"/><path d="M9 16a3.5 3.5 0 006 0"/></svg></div>
+          <h3>Sanit&auml;rinstallationen</h3>
+          <p>Badezimmersanierung, Rohrleitungen und Sanit&auml;ranlagen vom Profi</p>
+          <a href="/dienstleistungen/#heizung" class="srv-card-link">Mehr erfahren &rarr;</a>
+        </div>
+
+        <div class="srv-card">
+          <div class="srv-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M9 20v-5.5h6V20"/><rect x="14.5" y="4.5" width="3.5" height="2.5" rx=".5" stroke-width="1.3"/><path d="M16.25 7v3" stroke-width="1.3"/></svg></div>
+          <h3>Komplettsanierung &amp; Renovierung</h3>
+          <p>Vollst&auml;ndige Modernisierung Ihrer Immobilie &ndash; schl&uuml;sselfertig &uuml;bergeben</p>
+          <a href="/dienstleistungen/#sanierung" class="srv-card-link">Mehr erfahren &rarr;</a>
+        </div>
+
+        <div class="srv-card">
+          <div class="srv-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/><circle cx="12" cy="12" r="3"/><path d="M12 6l-1.5 2 1.5 2 1.5-2zM12 18l-1.5-2 1.5-2 1.5 2zM6 12l2-1.5 2 1.5-2 1.5zM18 12l-2-1.5-2 1.5 2 1.5z" stroke-width="1.2"/></svg></div>
+          <h3>K&auml;lte- &amp; K&uuml;hltechnik</h3>
+          <p>Professionelle K&auml;lteanlagen f&uuml;r Gastronomie, Gewerbe und Industrie</p>
+          <a href="/dienstleistungen/#kaelte" class="srv-card-link">Mehr erfahren &rarr;</a>
+        </div>
+
+      </div>
+      <div style="text-align:center;margin-top:40px;">
+        <a href="/dienstleistungen/" class="rw-btn-primary">Alle Leistungen im Detail &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- &rsaquo; WARUM RTC &rsaquo; -->
+  <section class="why-section">
+    <div class="rw-container">
+      <div class="services-intro" data-rise>
+        <div class="badge">Ihre Vorteile</div>
+        <h2>Warum <em>RTC-Service?</em></h2>
+        <p>Was uns von anderen Handwerksbetrieben unterscheidet.</p>
+      </div>
+      <div class="why-grid" data-rise-group data-rise-3d>
+        <div class="why-card">
+          <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 3l-9.5 9.5M15.5 7.5l2.5 2.5M18 5l2.5 2.5"/></svg></div>
+          <div>
+            <h3>Alles aus einer Hand</h3>
+            <p>Kein Aufwand mit Koordination. Wir &uuml;bernehmen alle Gewerke &ndash; von Klima &uuml;ber Elektro bis Sanit&auml;r &ndash; termintreu und transparent.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <div>
+            <h3>Fachgerecht nach Norm</h3>
+            <p>Alle Arbeiten nach aktuellen VDE-, DIN- und DVGW-Normen. Qualit&auml;t, auf die Sie sich verlassen k&ouml;nnen &ndash; mit Abnahmeprotokoll.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 00-4.9 11.9c.9.9 1.5 1.5 1.7 2.1H15.2c.2-.6.8-1.2 1.7-2.1A7 7 0 0012 2z"/><path d="M9.5 14.5l1 1.5h3l1-1.5"/></svg></div>
+          <div>
+            <h3>Moderne Technik &amp; Beratung</h3>
+            <p>Wir setzen auf aktuelle, energieeffiziente L&ouml;sungen und beraten Sie pers&ouml;nlich &ndash; kostenlos und unverbindlich.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7.5L10 22l10-12.5H13L13 2z"/></svg></div>
+          <div>
+            <h3>Schnelle Reaktionszeit</h3>
+            <p>Kurzfristige Terminvereinbarungen, z&uuml;gige Umsetzung und schnelle R&uuml;ckmeldung auf Ihre Anfragen.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5"/><path d="M6 9.5V21h12V9.5"/><path d="M9 21v-5.5h6V21"/><path d="M16 9.5V7"/></svg></div>
+          <div>
+            <h3>F&uuml;r Privat &amp; Gewerbe</h3>
+            <p>Ob Eigenheim, Mietobjekt oder Gewerbebetrieb &ndash; wir haben die passende L&ouml;sung f&uuml;r jeden Bedarf und jede Gr&ouml;&szlig;e.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/><path d="M16 3.13a4 4 0 010 7.75"/><path d="M21 21v-2a4 4 0 00-3-3.87"/></svg></div>
+          <div>
+            <h3>Pers&ouml;nlicher Ansprechpartner</h3>
+            <p>Direkter Kontakt, keine Weiterleitungen. Sie sprechen immer mit dem richtigen Ansprechpartner &ndash; vom ersten Gespr&auml;ch bis zur Abnahme.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ▸ REFERENZEN TEASER ▸ -->
+  <section class="ref-teaser">
+    <div class="rw-container">
+      <div class="services-intro" data-rise>
+        <div class="badge">Kundenstimmen</div>
+        <h2>Was unsere <em>Kunden sagen</em></h2>
+        <p>Zufriedene Auftraggeber aus der Region Wagh&auml;usel, Karlsruhe und Heidelberg.</p>
+      </div>
+      <div class="ref-teaser-grid" data-rise-group data-rise-3d>
+        <div class="ref-mini">
+          <div class="ref-mini-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="ref-mini-text">&bdquo;Klimaanlage perfekt eingebaut, Termin eingehalten, sehr sauber.&ldquo;</div>
+          <div class="ref-mini-name">Familie Hofmann, Wagh&auml;usel</div>
+          <div class="ref-mini-tag">Klimatechnik</div>
+        </div>
+        <div class="ref-mini">
+          <div class="ref-mini-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="ref-mini-text">&bdquo;Wallbox in 2&nbsp;Tagen installiert, inkl. Anmeldung bei Netze&nbsp;BW.&ldquo;</div>
+          <div class="ref-mini-name">M. Schreiber, Karlsruhe</div>
+          <div class="ref-mini-tag">Wallbox &amp; Elektro</div>
+        </div>
+        <div class="ref-mini">
+          <div class="ref-mini-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="ref-mini-text">&bdquo;W&auml;rmepumpe eingebaut und F&ouml;rderantrag organisiert &ndash; alles aus einer Hand.&ldquo;</div>
+          <div class="ref-mini-name">R. Weber, Heidelberg</div>
+          <div class="ref-mini-tag">Heizung</div>
+        </div>
+      </div>
+      <div class="ref-teaser-more">
+        <a href="/referenzen/" class="rw-btn-primary">Alle Referenzen ansehen &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ▸ PARTNER STRIP ▸ -->
+  <div class="partner-strip">
+    <div class="rw-container">
+      <div class="partner-strip-inner" data-rise>
+        <div class="partner-strip-label">
+          <span class="partner-strip-badge">Zertifizierte Partner</span>
+          <span class="partner-strip-text">In Kooperation mit gepr&uuml;ften Fachpartnern</span>
+        </div>
+        <a href="/kooperationen/" class="partner-strip-card">
+          <div class="partner-logo-wrap">
+            <img src="{% static 'images/fsh_gmbh_logo.jpeg' %}" alt="FSH GmbH – Elektrotechnik Partner" class="partner-logo-img">
+          </div>
+          <div class="partner-strip-info">
+            <div class="partner-strip-name">FSH GmbH</div>
+            <div class="partner-strip-sub">Elektrotechnik &amp; Netze BW Installateur</div>
+          </div>
+          <div class="partner-strip-tag">Netze&nbsp;BW &#10003;</div>
+        </a>
+        <a href="/kooperationen/" class="partner-strip-more">Alle Partner &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- &rsaquo; ABLAUF &rsaquo; -->
+  <section class="process-section" id="ablauf">
+    <div class="rw-container">
+      <div class="services-intro" data-rise>
+        <div class="badge">Einfach &amp; transparent</div>
+        <h2>In 4 Schritten zu Ihrer <em>L&ouml;sung</em></h2>
+        <p>Kein Papierkram, keine &Uuml;berraschungen &ndash; so arbeiten wir.</p>
+      </div>
+      <div class="process-steps" data-rise-group data-rise-3d>
+        <div class="process-step">
+          <div class="step-num">1</div>
+          <div class="step-title">Anfrage stellen</div>
+          <p class="step-desc">Anruf, E-Mail oder Formular &ndash; wir melden uns schnell zur&uuml;ck.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">2</div>
+          <div class="step-title">Kostenlose Beratung</div>
+          <p class="step-desc">Pers&ouml;nliche Bedarfsanalyse vor Ort &ndash; kostenlos und unverbindlich.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">3</div>
+          <div class="step-title">Angebot &amp; Planung</div>
+          <p class="step-desc">Transparentes Angebot mit klaren Kosten &ndash; keine versteckten Aufpreise.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">4</div>
+          <div class="step-title">Professionelle Ausf&uuml;hrung</div>
+          <p class="step-desc">Termingerecht, sauber, mit Abnahme und Dokumentation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- &rsaquo; KONTAKT STRIP &rsaquo; -->
+  <section class="contact-strip">
+    <div class="rw-container">
+      <div class="contact-strip-inner" data-rise>
+        <div class="contact-strip-text">
+          <h2>Jetzt Kontakt aufnehmen</h2>
+          <p>Kostenlose Beratung &ndash; schnelle R&uuml;ckmeldung &ndash; faire Preise.</p>
+          <p style="margin-top:6px;font-size:.85rem;color:var(--rtc-text-3);">&#128205; Veilchenstra&szlig;e 22, 68753 Wagh&auml;usel &nbsp;&middot;&nbsp; &#9993; info@rtc-service.com</p>
+        </div>
+        <div class="contact-strip-actions">
+          <a href="tel:+491727528254" class="btn-phone">&#128222;&nbsp; 0172 7528254</a>
+          <a href="/anfrage/" class="btn-email">Kontaktformular</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- &rsaquo; CTA BANNER &rsaquo; -->
+  <section class="cta-banner">
+    <div class="rw-container">
+      <div class="cta-banner-inner" data-rise>
+        <h2>Bereit f&uuml;r Ihr Projekt?</h2>
+        <p>Kostenlose Beratung, transparente Preise, schnelle Umsetzung.</p>
+        <div class="cta-banner-btns">
+          <a href="/anfrage/" class="cta-btn-white">Jetzt anfragen</a>
+          <a href="tel:+491727528254" class="cta-btn-outline">&#128222; 0172 7528254</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"Welche Leistungen bietet RTC-Service an?","acceptedAnswer":{"@type":"Answer","text":"Klimatechnik, Elektrotechnik, Brandmeldeanlagen, Videoüberwachung, Heizungsinstallation, Sanitärinstallationen, Komplettsanierung und Kältetechnik für Privat und Gewerbe."}},
+    {"@type":"Question","name":"Wo ist RTC-Service tätig?","acceptedAnswer":{"@type":"Answer","text":"Firmensitz ist Waghäusel. Wir arbeiten im Raum Karlsruhe, Mannheim, Heidelberg und Umgebung."}},
+    {"@type":"Question","name":"Wie kann ich RTC-Service kontaktieren?","acceptedAnswer":{"@type":"Answer","text":"Telefonisch unter 0172 7528254 oder per E-Mail info@rtc-service.com."}}
+  ]}
+  </script>
+
+  {% include 'components/rw_footer.html' %}
+  {% include 'components/rw_js.html' %}
+
+  <!-- &rsaquo; Startseite: Scroll-Reveals + 3D-Roboter &rsaquo; -->
+  <script>
+  (function(){
+    // ── 1. Schnelle, gestaffelte Scroll-Reveals ──────────────────
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var targets = document.querySelectorAll('[data-rise],[data-rise-group]');
+    if(reduce || !('IntersectionObserver' in window)){
+      // Ohne Animation alles sofort sichtbar machen
+      document.querySelectorAll('[data-rise]').forEach(function(el){ el.classList.add('in'); });
+      document.querySelectorAll('[data-rise-group] > *').forEach(function(el){ el.classList.add('in'); });
+    } else {
+      var EASE = 'cubic-bezier(.16,1,.3,1)';
+      function reveal(el, delay){
+        el.style.willChange = 'transform,opacity';
+        el.style.transition = 'opacity .5s ease '+delay+'s, transform .55s '+EASE+' '+delay+'s';
+        el.classList.add('in');
+        el.addEventListener('transitionend', function te(ev){
+          if(ev.propertyName !== 'transform') return;
+          el.style.transition = '';
+          el.style.willChange = '';
+          el.removeEventListener('transitionend', te);
+        });
+      }
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(!e.isIntersecting) return;
+          var t = e.target;
+          io.unobserve(t);
+          if(t.hasAttribute('data-rise-group')){
+            var kids = t.children;
+            for(var i=0;i<kids.length;i++){ reveal(kids[i], i*0.05); }
+          } else {
+            reveal(t, 0);
+          }
+        });
+      }, {threshold:0, rootMargin:'0px 0px -10% 0px'});
+      // Richtung pro Grid-Spalte: Aussenspalten fliegen von der Seite rein (nur Desktop/Tablet)
+      if(window.matchMedia('(min-width:768px)').matches){
+        document.querySelectorAll('[data-rise-group]').forEach(function(grid){
+          var cs = getComputedStyle(grid);
+          if(cs.display.indexOf('grid') < 0) return;
+          var cols = cs.gridTemplateColumns.split(' ').filter(Boolean).length;
+          if(cols < 2) return;
+          Array.prototype.forEach.call(grid.children, function(child, i){
+            var col = i % cols;
+            if(col === 0) child.classList.add('rise-l');
+            else if(col === cols - 1) child.classList.add('rise-r');
+          });
+        });
+      }
+      targets.forEach(function(el){ io.observe(el); });
+    }
+
+    // ── 1b. Magnetischer 3D-Tilt fuer untere Karten (Ablauf + Referenzen) ──
+    if(!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+      document.querySelectorAll('.process-step, .ref-mini').forEach(function(card){
+        card.addEventListener('mousemove', function(e){
+          var r = card.getBoundingClientRect();
+          var x = ((e.clientX - r.left) / r.width  - .5) * 11;
+          var y = ((e.clientY - r.top)  / r.height - .5) * 11;
+          card.style.transform = 'perspective(720px) rotateY('+x+'deg) rotateX('+(-y)+'deg) translateZ(10px)';
+        });
+        card.addEventListener('mouseleave', function(){ card.style.transform = ''; });
+      });
+    }
+
+    // ── 2. 3D-Roboter (Spline) – Desktop + Mobile, mit WebGL ─────
+    var stage = document.getElementById('rtcRobotStage');
+    if(!stage) return;
+    var parent = stage.parentElement;
+    // Falls die Visual-Spalte komplett ausgeblendet ist -> nichts laden
+    if(getComputedStyle(parent).display === 'none') return;
+
+    // Interaktivitaet (Sprechblase + "Drueck mich"-Button) immer aktivieren,
+    // unabhaengig davon ob der 3D-Roboter oder der Logo-Fallback erscheint.
+    enableRobotChat();
+
+    function hasWebGL(){
+      try { var c = document.createElement('canvas');
+        return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
+      } catch(e){ return false; }
+    }
+    // Ohne WebGL oder bei Reduced-Motion: hochwertiger Logo-Fallback
+    if(reduce || !hasWebGL()){
+      stage.classList.add('fallback');
+      return;
+    }
+
+    var isMobile = window.matchMedia('(max-width: 767px)').matches;
+    var canvas = document.getElementById('rtcRobotCanvas');
+    var loader = document.getElementById('rtcRobotLoader');
+    var url = stage.getAttribute('data-spline');
+
+    var settled = false;
+    function hideLoader(){ if(loader) loader.classList.add('hide'); }
+    function ready(){ if(settled) return; settled = true; hideLoader(); }
+    function fail(){ if(settled) return; settled = true; stage.classList.add('fallback'); }
+
+    // Roboter interaktiv: Tap/Klick -> schwebende Sprechblase (Desktop + Mobile)
+    function enableRobotChat(){
+      var bubble = document.getElementById('rtcBubble');
+      var hint = document.getElementById('rtcHint');
+      if(!bubble) return;
+      var msgs = [
+        'Hallo! Schön, dass du da bist.',
+        'Wir kümmern uns um deine Technik – alles aus einer Hand.',
+        'Klima, Elektro, Heizung, Sicherheit, Sanierung … frag uns einfach!',
+        'Tipp: Hol dir dein Sofort-Angebot in 2 Minuten.',
+        'Bereit? Stell uns deine Anfrage – wir melden uns schnell.'
+      ];
+      var idx = -1, hideT, started = false;
+      function say(){
+        started = true;
+        idx = (idx + 1) % msgs.length;
+        bubble.textContent = msgs[idx];
+        bubble.classList.add('show');
+        if(hint) hint.classList.remove('show');
+        clearTimeout(hideT);
+        hideT = setTimeout(function(){ bubble.classList.remove('show'); }, 4400);
+      }
+      stage.addEventListener('click', say);
+      if(typeof viewer !== 'undefined' && viewer){ viewer.addEventListener('click', say); }
+      if(hint){ hint.addEventListener('click', function(e){ e.stopPropagation(); say(); }); }
+      var tapBtn = document.getElementById('rtcTapBtn');
+      if(tapBtn){ tapBtn.addEventListener('click', function(e){ e.stopPropagation(); say(); }); }
+      stage.classList.add('chat-on'); // blendet den "Drueck mich"-Button auf Mobile ein
+      // Nach kurzer Zeit einladenden Hinweis zeigen (bis zur ersten Interaktion)
+      setTimeout(function(){
+        if(hint && !started){ hint.classList.add('show'); setTimeout(function(){ if(!started) hint.classList.remove('show'); }, 6000); }
+      }, 1800);
+    }
+
+    // "Made with Spline"-Logo aus dem (offenen) Shadow-DOM entfernen.
+    // Der Viewer blendet es nach jedem Load erneut ein -> MutationObserver.
+    function killLogo(root){
+      var l = root.querySelector('#logo, a[href*="spline.design"]');
+      if(l) l.remove();
+    }
+    var logoWatched = false;
+    function watchLogo(){
+      var root = viewer.shadowRoot;
+      if(!root) return false;
+      killLogo(root);
+      try {
+        new MutationObserver(function(){ killLogo(root); })
+          .observe(root, {childList:true, subtree:true, attributes:true, attributeFilter:['style']});
+      } catch(e){}
+      return true;
+    }
+
+    var runtime = document.createElement('script');
+    runtime.type = 'module';
+    runtime.src = 'https://unpkg.com/@splinetool/viewer@1.12.97/build/spline-viewer.js';
+    runtime.onerror = fail;
+    document.head.appendChild(runtime);
+
+    var viewer = document.createElement('spline-viewer');
+    viewer.setAttribute('url', url);
+    viewer.style.cssText = 'width:100%;height:100%;display:block;background:transparent';
+    if(isMobile){ viewer.style.pointerEvents = 'none'; } // Mobile: Szene nicht interaktiv -> Scrollen bleibt erhalten
+    viewer.addEventListener('load', function(){ ready(); watchLogo(); });
+    viewer.addEventListener('error', fail);
+    canvas.appendChild(viewer);
+
+    // Zuverlaessige Erkennung + Logo-Entfernung, sobald die Shadow-Root/Canvas da ist
+    var poll = setInterval(function(){
+      var sr = viewer.shadowRoot;
+      if(sr){
+        if(!logoWatched){ logoWatched = watchLogo(); }
+        if(sr.querySelector('canvas')){
+          clearInterval(poll);
+          setTimeout(ready, 350); // ein Frame Puffer fuer sauberes Erstbild
+        }
+      }
+    }, 150);
+
+    // Letzte Absicherung: Spinner spaetestens nach 7s entfernen (KEIN Fallback).
+    setTimeout(function(){
+      clearInterval(poll);
+      if(viewer.shadowRoot) watchLogo();
+      if(!settled){ settled = true; hideLoader(); }
+    }, 7000);
+  })();
+  </script>
+
+</body>
+</html>

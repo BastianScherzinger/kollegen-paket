@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}500 – Serverfehler{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div style="min-height:calc(100vh - 72px);display:flex;align-items:center;justify-content:center;text-align:center;padding:var(--space-8);">
+  <div style="max-width:480px;">
+    <div style="font-size:6rem;font-weight:800;background:linear-gradient(135deg,#ef4444,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:var(--space-4);">500</div>
+    <h1 style="font-size:var(--text-2xl);margin-bottom:var(--space-4);">Interner Serverfehler</h1>
+    <p style="color:var(--text-muted);margin-bottom:var(--space-8);">
+      Ein unerwarteter Fehler ist aufgetreten. Unser Team wurde benachrichtigt.
+    </p>
+    <a href="/" class="btn btn-primary">← Zurück zur Startseite</a>
+  </div>
+</div>
+{% endblock %}

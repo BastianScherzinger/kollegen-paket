@@ -1,0 +1,123 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Datenschutz &ndash; RTC-Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3e%3crect width='100' height='100' rx='14' fill='%23C00000'/%3e%3ctext y='.9em' font-size='52' font-family='Arial' font-weight='900' fill='white' x='6'%3eRTC%3c/text%3e%3c/svg%3e">
+  {% include 'components/rw_seo.html' with seo_noindex=True seo_title="Datenschutz - RTC-Service" seo_description="Datenschutzerklärung RTC-Service." seo_path="/datenschutz/" %}
+  <link rel="stylesheet" href="{% static 'css/rtc.css' %}">
+</head>
+<body class="rw-page">
+
+  {% include 'components/rw_nav.html' %}
+
+  <div class="rw-leistungen-hero">
+    <div class="rw-container">
+      <div class="rw-leistungen-hero-inner">
+        <div class="rw-breadcrumb">
+          <a href="/">Startseite</a>
+          <span class="rw-breadcrumb-sep">&rsaquo;</span>
+          <span>Datenschutz</span>
+        </div>
+        <div class="rw-section-badge" style="margin-bottom:16px;">Rechtliches</div>
+        <h1 class="rw-section-title" style="text-align:left;font-size:clamp(2rem,4vw,3rem);margin-bottom:14px;">Datenschutzerkl&auml;rung</h1>
+        <p style="font-size:1rem;color:var(--rtc-text-2);max-width:600px;line-height:1.8;">Gem&auml;&szlig; DSGVO (EU) 2016/679 und BDSG</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="rw-section" style="background:var(--rtc-bg);">
+    <div class="rw-container">
+      <div class="rw-legal-content">
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">1. Verantwortlicher</h2>
+          <p>
+            Verantwortlicher im Sinne der DSGVO ist:<br><br>
+            <strong>RTC-Service</strong><br>
+            Veilchenstra&szlig;e 22, 68753 Wagh&auml;usel<br>
+            E-Mail: <a href="mailto:{{ ADMIN_EMAIL }}" style="color:var(--rtc-primary);">{{ ADMIN_EMAIL }}</a><br>
+            Telefon: <a href="tel:+491727528254" style="color:var(--rtc-primary);">0172 7528254</a>
+          </p>
+        </div>
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">2. Allgemeines zur Datenverarbeitung</h2>
+          <p>Wir verarbeiten personenbezogene Daten unserer Nutzer grunds&auml;tzlich nur, soweit dies zur Bereitstellung einer funktionsf&auml;higen Website sowie unserer Inhalte und Leistungen erforderlich ist. Eine Ausnahme gilt in solchen F&auml;llen, in denen eine vorherige Einholung einer Einwilligung aus tats&auml;chlichen Gr&uuml;nden nicht m&ouml;glich ist und die Verarbeitung der Daten durch gesetzliche Vorschriften gestattet ist.</p>
+        </div>
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">3. Hosting &amp; Server-Logfiles</h2>
+          <p>Diese Website wird gehostet bei <strong>Railway (Railway Corp., San Francisco, USA)</strong>. Beim Aufruf werden durch den Hosting-Anbieter automatisch Server-Logfiles erfasst, die u.a. Ihre IP-Adresse, Datum, Uhrzeit, abgerufene Datei und Browsertyp enthalten. Die Verarbeitung erfolgt auf Basis von Art. 6 Abs. 1 lit. f DSGVO. Die Logfiles werden nach sp&auml;testens 30 Tagen gel&ouml;scht.</p>
+          <p>Weitere Informationen: <a href="https://railway.app/legal/privacy" target="_blank" rel="noopener" style="color:var(--rtc-primary);">https://railway.app/legal/privacy</a></p>
+        </div>
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">4. Kontaktformular</h2>
+          <p>Wenn Sie uns &uuml;ber unser Kontaktformular eine Anfrage zukommen lassen, werden folgende Daten zum Zwecke der Bearbeitung gespeichert:</p>
+          <ul class="rw-legal-list">
+            <li>Name</li>
+            <li>E-Mail-Adresse</li>
+            <li>Telefonnummer (freiwillig)</li>
+            <li>Gew&uuml;nschte Leistungsart</li>
+            <li>Freitext / Auftragsbeschreibung (freiwillig)</li>
+          </ul>
+          <p>Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO (Vertragsanbahnung). Die Daten werden nicht an Dritte weitergegeben und nach sp&auml;testens <strong>2 Jahren</strong> gel&ouml;scht.</p>
+        </div>
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">5. E-Mail-Versand &uuml;ber Resend</h2>
+          <p>Wenn Sie &uuml;ber unser Kontakt- oder Anfrageformular Nachrichten senden, werden die &uuml;bermittelten Daten (Name, E-Mail-Adresse, Anfrageinhalt) zur Verarbeitung und zum Versand von Bestätigungs- und Benachrichtigungs-E-Mails an den Dienst <strong>Resend</strong> (Resend Inc., San Francisco, USA) weitergegeben.</p>
+          <p>Resend ist ein transaktionaler E-Mail-Dienst. Die &Uuml;bertragung erfolgt verschl&uuml;sselt. Die Verarbeitung st&uuml;tzt sich auf Art.&thinsp;6 Abs.&thinsp;1 lit.&thinsp;b DSGVO (Vertragsanbahnung / Durchf&uuml;hrung eines Vertrags). Resend verf&uuml;gt &uuml;ber Standardvertragsklauseln gem&auml;&szlig; Art.&thinsp;46 DSGVO als geeignete Garantie f&uuml;r die Daten&uuml;bertragung in die USA.<br>
+          Datenschutzerkl&auml;rung Resend: <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener" style="color:var(--rtc-primary);">https://resend.com/legal/privacy-policy</a></p>
+        </div>
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">6. Google Fonts</h2>
+          <p>Diese Website verwendet Google Fonts (Google LLC, USA) zur einheitlichen Darstellung von Schriftarten. Dabei wird Ihre IP-Adresse an Google &uuml;bertragen. Nutzung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO.<br>
+          Infos: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:var(--rtc-primary);">https://policies.google.com/privacy</a></p>
+        </div>
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">7. Cookies</h2>
+          <p>Diese Website verwendet ausschlie&szlig;lich technisch notwendige Cookies (Session-Cookies f&uuml;r den CSRF-Schutz). Diese werden nach dem Schlie&szlig;en des Browsers automatisch gel&ouml;scht. Es werden keine Tracking- oder Marketing-Cookies eingesetzt.</p>
+        </div>
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">8. Ihre Rechte als betroffene Person</h2>
+          <p>Sie haben gegen&uuml;ber uns folgende Rechte:</p>
+          <ul class="rw-legal-list">
+            <li><strong>Auskunftsrecht</strong> (Art. 15 DSGVO)</li>
+            <li><strong>Recht auf Berichtigung</strong> (Art. 16 DSGVO)</li>
+            <li><strong>Recht auf L&ouml;schung</strong> (Art. 17 DSGVO)</li>
+            <li><strong>Recht auf Einschr&auml;nkung</strong> der Verarbeitung (Art. 18 DSGVO)</li>
+            <li><strong>Recht auf Daten&uuml;bertragbarkeit</strong> (Art. 20 DSGVO)</li>
+            <li><strong>Widerspruchsrecht</strong> (Art. 21 DSGVO)</li>
+          </ul>
+          <p>Zur Aus&uuml;bung Ihrer Rechte wenden Sie sich bitte an: <a href="mailto:{{ ADMIN_EMAIL }}" style="color:var(--rtc-primary);">{{ ADMIN_EMAIL }}</a></p>
+          <p>Sie haben au&szlig;erdem das Recht, sich bei der zust&auml;ndigen Datenschutz-Aufsichtsbeh&ouml;rde zu beschweren (f&uuml;r Baden-W&uuml;rttemberg: Der Landesbeauftragte f&uuml;r den Datenschutz und die Informationsfreiheit Baden-W&uuml;rttemberg).</p>
+        </div>
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">9. Datensicherheit</h2>
+          <p>Diese Seite nutzt SSL- bzw. TLS-Verschl&uuml;sselung. Dadurch sind Daten, die Sie an uns &uuml;bermitteln, f&uuml;r Dritte nicht mitlesbar.</p>
+        </div>
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">10. Aktualit&auml;t dieser Datenschutzerkl&auml;rung</h2>
+          <p>Diese Datenschutzerkl&auml;rung hat den Stand: <strong>Juni 2026</strong>.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  {% include 'components/rw_footer.html' %}
+  {% include 'components/rw_js.html' %}
+
+</body>
+</html>

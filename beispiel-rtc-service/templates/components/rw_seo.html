@@ -1,0 +1,107 @@
+﻿{% load static %}
+{% if seo_noindex %}
+<meta name="robots" content="noindex, nofollow">
+{% else %}
+<meta name="robots" content="index, follow">
+{% endif %}
+<link rel="canonical" href="{{ SITE_URL }}{{ seo_path }}">
+
+<!-- Open Graph -->
+<meta property="og:type" content="{% if seo_type %}{{ seo_type }}{% else %}website{% endif %}">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="RTC-Service">
+<meta property="og:title" content="{{ seo_title }}">
+<meta property="og:description" content="{{ seo_description }}">
+<meta property="og:url" content="{{ SITE_URL }}{{ seo_path }}">
+<meta property="og:image" content="{{ SITE_URL }}{% static 'images/rtc_flyer.jpg' %}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ seo_title }}">
+<meta name="twitter:description" content="{{ seo_description }}">
+<meta name="twitter:image" content="{{ SITE_URL }}{% static 'images/rtc_flyer.jpg' %}">
+
+{% if seo_path == "/" %}
+<!-- LocalBusiness Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "RTC-Service",
+  "description": "Professionelle Technik-, Installations- und Modernisierungsleistungen für Privatkunden und Gewerbe. Klimatechnik, Elektrotechnik, Brandmeldeanlagen, Videoüberwachung, Heizung, Sanitär und Komplettsanierung.",
+  "url": "{{ SITE_URL }}",
+  "telephone": "+491727528254",
+  "email": "info@rtc-service.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Veilchenstraße 22",
+    "addressLocality": "Waghäusel",
+    "postalCode": "68753",
+    "addressCountry": "DE"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 49.2497,
+    "longitude": 8.5122
+  },
+  "areaServed": [
+    {"@type": "State", "name": "Baden-Württemberg"},
+    {"@type": "City", "name": "Waghäusel"},
+    {"@type": "City", "name": "Karlsruhe"},
+    {"@type": "City", "name": "Mannheim"},
+    {"@type": "City", "name": "Heidelberg"},
+    {"@type": "City", "name": "Bruchsal"}
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Leistungen RTC-Service",
+    "itemListElement": [
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Klimatechnik & Klimaanlagenservice"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Elektrotechnik & Elektroinstallationen"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Brandmelde- & Alarmanlagen"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Videoüberwachung & Sicherheitssysteme"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Heizungsinstallation & Wartung"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sanitärinstallationen"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Komplettsanierung & Renovierung"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Kälte- & Kühltechnik"}}
+    ]
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+    "opens": "07:00",
+    "closes": "19:00"
+  },
+  "priceRange": "€€",
+  "currenciesAccepted": "EUR",
+  "openingHours": ["Mo-Sa 07:00-19:00"],
+  "paymentAccepted": "Cash, Bank Transfer"
+}
+</script>
+{% endif %}
+
+{% if seo_breadcrumb_name %}
+<!-- BreadcrumbList Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "{{ SITE_URL }}/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "{{ seo_breadcrumb_name }}",
+      "item": "{{ SITE_URL }}{{ seo_path }}"
+    }
+  ]
+}
+</script>
+{% endif %}

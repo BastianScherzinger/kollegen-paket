@@ -1,0 +1,101 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="RTC-Service kontaktieren &ndash; Telefon, E-Mail, Adresse. Kostenlose Beratung, schnelle R&uuml;ckmeldung.">
+  <title>Kontakt &ndash; RTC-Service | Wagh&auml;usel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3e%3crect width='100' height='100' rx='14' fill='%23C00000'/%3e%3ctext y='.9em' font-size='52' font-family='Arial' font-weight='900' fill='white' x='6'%3eRTC%3c/text%3e%3c/svg%3e">
+  {% include 'components/rw_seo.html' with seo_title="Kontakt - RTC-Service" seo_description="RTC-Service kontaktieren - Telefon, E-Mail, Adresse in Waghäusel. Kostenlose Beratung." seo_path="/kontakt/" %}
+  <link rel="stylesheet" href="{% static 'css/rtc.css' %}">
+  <style>
+    .k-hero{background:linear-gradient(135deg,#1a1a1a 0%,#2d0000 100%);padding:80px 0 64px;text-align:center}
+    .k-hero h1{font-family:var(--rtc-font-head);font-weight:900;font-size:clamp(2rem,4vw,3rem);color:#fff;margin-bottom:12px}
+    .k-hero h1 em{color:var(--rtc-primary);font-style:normal}
+    .k-hero p{color:rgba(255,255,255,.75);font-size:1rem;max-width:500px;margin:0 auto}
+
+    .k-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:56px 0 48px}
+    @media(max-width:800px){.k-cards{grid-template-columns:1fr}}
+    .k-card{background:#fff;border:1.5px solid #eee;border-radius:16px;padding:32px 28px;text-align:center;transition:all .18s;text-decoration:none;display:block}
+    .k-card:hover{border-color:var(--rtc-primary);box-shadow:0 8px 32px rgba(192,0,0,.12);transform:translateY(-3px)}
+    .k-card-icon{width:60px;height:60px;border-radius:12px;background:var(--rtc-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 16px}
+    .k-card-label{font-size:.75rem;color:var(--rtc-text-3);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;font-family:var(--rtc-font-head);font-weight:600}
+    .k-card-main{font-family:var(--rtc-font-head);font-weight:800;font-size:1.15rem;color:var(--rtc-text);margin-bottom:4px}
+    .k-card-sub{font-size:.85rem;color:var(--rtc-text-2)}
+
+    .k-cta-box{background:linear-gradient(135deg,var(--rtc-primary) 0%,#8B0000 100%);border-radius:20px;padding:48px 40px;text-align:center;margin:0 0 64px}
+    .k-cta-box h2{font-family:var(--rtc-font-head);font-weight:900;font-size:clamp(1.4rem,2.5vw,2rem);color:#fff;margin-bottom:10px}
+    .k-cta-box p{color:rgba(255,255,255,.85);font-size:.95rem;margin-bottom:28px}
+    .k-cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+    .k-btn-white{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--rtc-primary);font-family:var(--rtc-font-head);font-weight:800;font-size:1rem;padding:13px 28px;border-radius:10px;text-decoration:none;transition:all .18s}
+    .k-btn-white:hover{background:#f0f0f0;transform:translateY(-1px)}
+    .k-btn-outline{display:inline-flex;align-items:center;gap:8px;border:2px solid rgba(255,255,255,.6);color:#fff;font-family:var(--rtc-font-head);font-weight:700;font-size:1rem;padding:11px 24px;border-radius:10px;text-decoration:none;transition:all .18s}
+    .k-btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+
+    .k-info-row{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;padding:32px 0;border-top:1px solid #eee}
+    .k-info-item{display:flex;align-items:center;gap:10px;color:var(--rtc-text-2);font-size:.9rem}
+    .k-info-item strong{color:var(--rtc-text)}
+  </style>
+</head>
+<body class="rw-page">
+
+  {% include 'components/rw_nav.html' %}
+
+  <div class="k-hero">
+    <div class="rw-container">
+      <h1>Sprechen Sie mit <em>uns</em></h1>
+      <p>Kostenlose Beratung &ndash; schnelle R&uuml;ckmeldung &ndash; pers&ouml;nlicher Ansprechpartner.</p>
+    </div>
+  </div>
+
+  <section style="padding:0 0 64px;background:var(--rtc-bg);">
+    <div class="rw-container">
+
+      <div class="k-cards">
+        <a href="tel:+491727528254" class="k-card">
+          <div class="k-card-icon">&#128222;</div>
+          <div class="k-card-label">Anrufen</div>
+          <div class="k-card-main">0172 7528254</div>
+          <div class="k-card-sub">Mo&ndash;Sa &middot; 7&ndash;19 Uhr</div>
+        </a>
+        <a href="mailto:info@rtc-service.com" class="k-card">
+          <div class="k-card-icon">&#9993;</div>
+          <div class="k-card-label">E-Mail schreiben</div>
+          <div class="k-card-main">info@rtc-service.com</div>
+          <div class="k-card-sub">Antwort schnell garantiert</div>
+        </a>
+        <a href="https://maps.google.com/?q=Veilchenstra%C3%9Fe+22+68753+Waghaeusel" target="_blank" rel="noopener" class="k-card">
+          <div class="k-card-icon">&#128205;</div>
+          <div class="k-card-label">Adresse</div>
+          <div class="k-card-main">Veilchenstra&szlig;e 22</div>
+          <div class="k-card-sub">68753 Wagh&auml;usel &middot; Karte &rarr;</div>
+        </a>
+      </div>
+
+      <div class="k-cta-box">
+        <h2>Kostenlose Anfrage stellen</h2>
+        <p>F&uuml;llen Sie unser kurzes Formular aus &ndash; wir melden uns schnell bei Ihnen. Kostenlos &amp; unverbindlich.</p>
+        <div class="k-cta-btns">
+          <a href="/anfrage/" class="k-btn-white">&#128203;&nbsp; Zum Anfrageformular</a>
+          <a href="tel:+491727528254" class="k-btn-outline">&#128222;&nbsp; 0172 7528254</a>
+        </div>
+      </div>
+
+      <div class="k-info-row">
+        <div class="k-info-item">&#128197; <span>Kurzfristige Terminvergabe</span></div>
+        <div class="k-info-item">&#10003; <span>Kostenlose Beratung</span></div>
+        <div class="k-info-item">&#128737; <span>Versicherter Fachbetrieb</span></div>
+        <div class="k-info-item">&#128205; <span><strong>Wagh&auml;usel</strong> &middot; Region Karlsruhe</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  {% include 'components/rw_footer.html' %}
+  {% include 'components/rw_js.html' %}
+
+</body>
+</html>

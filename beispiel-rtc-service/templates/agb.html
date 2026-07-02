@@ -1,0 +1,205 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>AGB &ndash; RTC-Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3e%3crect width='100' height='100' rx='16' fill='%23C00000'/%3e%3ctext y='.9em' font-size='70' font-family='Arial' font-weight='900' fill='white' x='12'%3eR%3c/text%3e%3c/svg%3e">
+  {% include 'components/rw_seo.html' with seo_noindex=True seo_title="AGB - RTC-Service" seo_description="Allgemeine Geschäftsbedingungen RTC-Service." seo_path="/agb/" %}
+  <link rel="stylesheet" href="{% static 'css/rtc.css' %}">
+</head>
+<body class="rw-page">
+
+  {% include 'components/rw_nav.html' %}
+
+  <div class="rw-leistungen-hero">
+    <div class="rw-container">
+      <div class="rw-leistungen-hero-inner">
+        <div class="rw-breadcrumb">
+          <a href="/">Startseite</a>
+          <span class="rw-breadcrumb-sep">&rsaquo;</span>
+          <span>AGB</span>
+        </div>
+        <div class="rw-section-badge" style="margin-bottom:16px;">Rechtliches</div>
+        <h1 class="rw-section-title" style="text-align:left;font-size:clamp(2rem,4vw,3rem);margin-bottom:14px;">
+          Allgemeine Geschäftsbedingungen
+        </h1>
+        <p style="font-size:1rem;color:var(--rtc-text-2);max-width:600px;line-height:1.8;">
+          der RTC-Service, Inhaber Reik Schwarzjirg
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <section class="rw-section" style="background:var(--rtc-bg);">
+    <div class="rw-container">
+      <div class="rw-legal-content">
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">§ 1 Geltungsbereich</h2>
+          <p>
+            Diese Allgemeinen Geschäftsbedingungen gelten für alle Verträge, die zwischen
+            RTC-Service (Inhaber: Reik Schwarzjirg, nachfolgend &bdquo;Auftragnehmer&ldquo;)
+            und dem Auftraggeber (nachfolgend &bdquo;Kunde&ldquo;) über die Erbringung von
+            Handwerks-, Installations- und Modernisierungsleistungen geschlossen werden.
+          </p>
+          <p>
+            Abweichende Bedingungen des Kunden werden nicht anerkannt, es sei denn, der
+            Auftragnehmer stimmt ihrer Geltung ausdrücklich schriftlich zu.
+          </p>
+        </div>
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">§ 2 Vertragsschluss</h2>
+          <p>
+            Ein Vertrag kommt zustande, wenn der Auftragnehmer das Angebot des Kunden
+            ausdrücklich schriftlich (per E-Mail oder postalisch) annimmt oder mit der
+            Ausführung der beauftragten Leistung beginnt.
+          </p>
+          <p>
+            Angebote des Auftragnehmers sind grundsätzlich freibleibend und unverbindlich,
+            sofern sie nicht ausdrücklich als verbindlich bezeichnet werden.
+            Ein Festpreisangebot ist nach Ausstellung 14 Tage lang gültig.
+          </p>
+        </div>
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">§ 3 Leistungsumfang</h2>
+          <p>
+            Der genaue Umfang der zu erbringenden Leistungen ergibt sich aus dem schriftlichen
+            Angebot des Auftragnehmers. Leistungen, die nicht ausdrücklich im Angebot enthalten
+            sind, gelten als Zusatzleistungen und werden gesondert berechnet.
+          </p>
+          <p>
+            Der Auftragnehmer ist berechtigt, Subunternehmer einzusetzen. Er haftet für deren
+            Leistungen wie für eigene.
+          </p>
+        </div>
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">§ 4 Preise und Zahlung</h2>
+          <p>
+            Alle angegebenen Preise sind Bruttopreise und enthalten, soweit gesetzlich
+            geschuldet, die jeweils gültige Umsatzsteuer.
+          </p>
+          <p>
+            Die Zahlung ist nach Abschluss der Leistung und Rechnungsstellung fällig, sofern
+            nicht abweichend vereinbart. Der Rechnungsbetrag ist innerhalb von
+            <strong>14 Tagen</strong> nach Rechnungsdatum ohne Abzug zu zahlen.
+          </p>
+          <p>
+            Bei Verzug ist der Auftragnehmer berechtigt, Verzugszinsen in Höhe von 5 Prozentpunkten
+            über dem Basiszinssatz zu berechnen. Die Geltendmachung eines weitergehenden
+            Verzugsschadens bleibt vorbehalten.
+          </p>
+        </div>
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">§ 5 Pflichten des Kunden</h2>
+          <p>Der Kunde ist verpflichtet:</p>
+          <ul class="rw-legal-list">
+            <li>den Auftragnehmern Zugang zum Objekt zu verschaffen und alle notwendigen
+            Genehmigungen (z. B. Hausordnung, Vermietererlaubnis) einzuholen;</li>
+            <li>alle wertvollen, persönlichen oder rechtlich bedeutsamen Gegenstände
+            vor Beginn der Arbeiten zu sichern oder zu kennzeichnen;</li>
+            <li>den Auftragnehmer über Gefahrenstoffe, Schadstoffe oder besondere Umstände
+            im Objekt vorab zu informieren;</li>
+            <li>für ausreichend Parkraum für Fahrzeuge des Auftragnehmers in unmittelbarer
+            Objektnähe zu sorgen.</li>
+          </ul>
+          <p>
+            Schäden, die durch unzureichende Erfüllung dieser Pflichten entstehen,
+            trägt der Kunde.
+          </p>
+        </div>
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">§ 6 Stornierung und Rücktritt</h2>
+          <p>
+            Der Kunde kann den Auftrag bis <strong>48 Stunden</strong> vor dem vereinbarten
+            Termin kostenfrei stornieren. Bei späterer Stornierung behält sich der Auftragnehmer
+            vor, folgende Stornogebühren zu berechnen:
+          </p>
+          <ul class="rw-legal-list">
+            <li>Stornierung 24&ndash;48 Stunden vor Termin: 25 % des vereinbarten Preises</li>
+            <li>Stornierung unter 24 Stunden vor Termin: 50 % des vereinbarten Preises</li>
+            <li>Nichterscheinen oder Verweigerung des Zutritts am Leistungstag: 100 % des vereinbarten Preises</li>
+          </ul>
+          <p>
+            Der Auftragnehmer ist berechtigt, vom Vertrag zurückzutreten, wenn dem Auftragnehmer
+            der Zutritt zum Objekt nicht gewährt wird oder die tatsächlichen Verhältnisse
+            erheblich von der Beschreibung bei Vertragsschluss abweichen.
+          </p>
+        </div>
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">§ 7 Haftung</h2>
+          <p>
+            Der Auftragnehmer haftet für Schäden, die er oder seine Erfüllungsgehilfen durch
+            Vorsatz oder grobe Fahrlässigkeit verursachen. Bei leichter Fahrlässigkeit haftet
+            der Auftragnehmer nur bei Verletzung einer wesentlichen Vertragspflicht (Kardinalpflicht),
+            und in diesem Fall begrenzt auf den vorhersehbaren, vertragstypischen Schaden.
+          </p>
+          <p>
+            Der Auftragnehmer ist betriebshaftpflichtversichert. Schäden sind unverzüglich,
+            spätestens innerhalb von <strong>24 Stunden</strong> nach Ende des Auftrags,
+            schriftlich anzuzeigen.
+          </p>
+          <p>
+            Für Gegenstände mit ideellem Wert (Erbstücke, persönliche Dokumente, etc.)
+            übernimmt der Auftragnehmer keine Haftung, sofern diese nicht vor
+            Auftragsbeginn schriftlich erfasst wurden.
+          </p>
+        </div>
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">§ 8 Gew&auml;hrleistung und M&auml;ngelr&uuml;ge</h2>
+          <p>
+            Der Auftragnehmer gew&auml;hrleistet, dass die erbrachten Leistungen den anerkannten
+            Regeln der Technik sowie den geltenden Normen (VDE, DIN, DVGW) entsprechen.
+            Die gesetzliche Gew&auml;hrleistungsfrist betr&auml;gt zwei Jahre ab Abnahme der Leistung.
+          </p>
+          <p>
+            M&auml;ngel sind unverz&uuml;glich, sp&auml;testens innerhalb von <strong>14 Tagen</strong>
+            nach Feststellung, schriftlich anzuzeigen. Der Auftragnehmer hat das Recht zur
+            Nachbesserung. Erst nach zweimalig fehlgeschlagener Nachbesserung hat der Kunde
+            Anspruch auf Minderung oder R&uuml;cktritt vom Vertrag.
+          </p>
+        </div>
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">§ 9 Datenschutz</h2>
+          <p>
+            Die Verarbeitung personenbezogener Daten erfolgt gem&auml;&szlig; unserer
+            <a href="/datenschutz/" style="color:var(--rtc-primary);">Datenschutzerklärung</a>.
+          </p>
+        </div>
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">§ 10 Schlussbestimmungen</h2>
+          <p>
+            Es gilt das Recht der Bundesrepublik Deutschland. Gerichtsstand für alle Streitigkeiten
+            aus diesem Vertrag ist, soweit gesetzlich zulässig, der Sitz des Auftragnehmers.
+          </p>
+          <p>
+            Sollten einzelne Bestimmungen dieser AGB unwirksam sein oder werden, bleibt die
+            Wirksamkeit der übrigen Bestimmungen unberührt. Anstelle der unwirksamen Bestimmung
+            gilt die gesetzliche Regelung.
+          </p>
+          <p style="margin-top:24px;color:var(--rtc-text-3);font-size:0.85rem;">
+            Stand: Juni 2026 · RTC-Service, Inhaber Reik Schwarzjirg
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  {% include 'components/rw_footer.html' %}
+  {% include 'components/rw_js.html' %}
+
+</body>
+</html>

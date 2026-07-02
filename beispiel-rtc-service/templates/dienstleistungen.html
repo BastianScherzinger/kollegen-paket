@@ -1,0 +1,464 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Alle Leistungen von RTC-Service: Klimatechnik, Elektrotechnik, Brandmeldeanlagen, Video&uuml;berwachung, Heizung, Sanit&auml;r, Komplettsanierung und K&auml;ltetechnik. Fachbetrieb in Wagh&auml;usel.">
+  <title>Unsere Leistungen &ndash; RTC-Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3e%3crect width='100' height='100' rx='14' fill='%23C00000'/%3e%3ctext y='.9em' font-size='52' font-family='Arial' font-weight='900' fill='white' x='6'%3eRTC%3c/text%3e%3c/svg%3e">
+  {% include 'components/rw_seo.html' with seo_title="Leistungen - RTC-Service" seo_description="Klimatechnik, Elektrotechnik, Brandmeldeanlagen, Videoüberwachung, Heizung, Sanitär, Sanierung und Kältetechnik." seo_path="/dienstleistungen/" seo_breadcrumb_name="Leistungen" %}
+  <link rel="stylesheet" href="{% static 'css/rtc.css' %}">
+  <style>
+    /* Hero */
+    .lp-hero{background:linear-gradient(150deg,#1a1a1a 0%,#2d0000 100%);padding:64px 0 56px;text-align:center}
+    .lp-hero h1{font-family:var(--rtc-font-head);font-weight:900;font-size:clamp(1.8rem,4vw,2.8rem);color:#fff;margin-bottom:10px}
+    .lp-hero h1 em{color:#C00000;font-style:normal}
+    .lp-hero p{color:rgba(255,255,255,.65);font-size:.92rem;max-width:500px;margin:0 auto}
+
+    /* Sticky jump-nav */
+    .jump-nav{position:sticky;top:72px;z-index:200;background:var(--rtc-bg-2);border-bottom:1px solid var(--rtc-border);padding:0;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+    .jump-inner{display:flex;gap:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:1160px;margin:0 auto;padding:0 16px}
+    .jump-inner::-webkit-scrollbar{display:none}
+    .jump-a{flex-shrink:0;padding:13px 16px;font-family:var(--rtc-font-head);font-weight:700;font-size:.78rem;color:#888;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s;display:flex;align-items:center;gap:6px}
+    .jump-a:hover{color:#C00000}
+    .jump-a.cur{color:#C00000;border-bottom-color:#C00000}
+
+    /* Overview cards */
+    .ov-wrap{background:var(--rtc-bg-2);padding:48px 0 40px}
+    .ov-title{text-align:center;font-family:var(--rtc-font-head);font-weight:900;font-size:clamp(1.3rem,2.5vw,1.8rem);color:var(--rtc-text);margin-bottom:6px}
+    .ov-sub{text-align:center;color:#888;font-size:.85rem;margin-bottom:28px}
+    .ov-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    @media(max-width:900px){.ov-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:440px){.ov-grid{grid-template-columns:1fr 1fr}}
+    .ov-card{background:var(--rtc-bg-card);border:2px solid var(--rtc-border);border-radius:14px;padding:20px 14px;text-align:center;text-decoration:none;transition:all .18s;display:flex;flex-direction:column;align-items:center;gap:10px}
+    .ov-card:hover{border-color:#C00000;box-shadow:0 6px 24px rgba(192,0,0,.12);transform:translateY(-3px)}
+    .ov-num{width:28px;height:28px;border-radius:50%;background:#C00000;color:#fff;font-family:var(--rtc-font-head);font-weight:900;font-size:.78rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .ov-icon{font-size:2rem;line-height:1;display:flex;align-items:center;justify-content:center;width:36px;height:36px}
+    .ov-icon svg{width:32px;height:32px}
+    .ov-name{font-family:var(--rtc-font-head);font-weight:700;font-size:.8rem;color:var(--rtc-text);line-height:1.3;text-align:center}
+    .ov-from{font-size:.72rem;color:#C00000;font-weight:700;margin-top:-4px}
+
+    /* Accordion: Leistungen im Detail */
+    .acc-sec{background:var(--rtc-bg);padding:48px 0 64px}
+    .acc-intro{text-align:center;margin-bottom:28px}
+    .acc-intro h2{font-family:var(--rtc-font-head);font-weight:900;font-size:clamp(1.3rem,2.5vw,1.9rem);color:var(--rtc-text);margin-bottom:6px}
+    .acc-intro h2 em{color:#C00000;font-style:normal}
+    .acc-intro p{color:#888;font-size:.88rem}
+    .acc-wrap{max-width:880px;margin:0 auto}
+    .acc-item{background:var(--rtc-bg-card);border:1.5px solid var(--rtc-border);border-radius:14px;margin-bottom:12px;overflow:hidden;transition:border-color .18s,box-shadow .18s}
+    .acc-item.open{border-color:#C00000;box-shadow:0 8px 28px rgba(192,0,0,.14)}
+    .acc-head{width:100%;display:flex;align-items:center;gap:15px;padding:17px 20px;background:none;border:none;cursor:pointer;text-align:left;font-family:var(--rtc-font-head);color:inherit}
+    .acc-ico{width:48px;height:48px;flex-shrink:0;border-radius:12px;background:linear-gradient(135deg,#C00000,#8B0000);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(192,0,0,.25)}
+    .acc-ico svg{width:26px;height:26px}
+    .acc-htext{flex:1;min-width:0}
+    .acc-title{font-weight:800;font-size:1rem;color:var(--rtc-text);line-height:1.25}
+    .acc-sub{font-size:.76rem;color:var(--rtc-text-2);font-family:var(--rtc-font-body);line-height:1.35;margin-top:3px}
+    .acc-from{color:#C00000;font-weight:700}
+    .acc-chev{flex-shrink:0;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--rtc-text-2);background:var(--rtc-bg-2);transition:transform .3s ease,color .18s,background .18s}
+    .acc-chev svg{width:18px;height:18px}
+    .acc-head:hover .acc-chev{color:#C00000}
+    .acc-item.open .acc-chev{transform:rotate(180deg);color:#fff;background:#C00000}
+    .acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .34s cubic-bezier(.4,0,.2,1)}
+    .acc-item.open .acc-panel{grid-template-rows:1fr}
+    .acc-panel-inner{overflow:hidden;min-height:0}
+    .acc-body{padding:18px 20px 22px;border-top:1px solid var(--rtc-border)}
+    .acc-desc{color:var(--rtc-text-2);font-size:.9rem;line-height:1.7;margin-bottom:16px}
+    .acc-body .svc-checks{margin-bottom:18px}
+    @media(prefers-reduced-motion:reduce){.acc-panel{transition:none}.acc-chev{transition:none}}
+    @media(max-width:560px){
+      .acc-head{padding:14px 14px;gap:12px}
+      .acc-ico{width:42px;height:42px}.acc-ico svg{width:23px;height:23px}
+      .acc-title{font-size:.92rem}
+      .acc-body{padding:16px 14px 20px}
+    }
+
+    /* Check grid (in Panels wiederverwendet) */
+    .svc-checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media(max-width:500px){.svc-checks{grid-template-columns:1fr}}
+    .sc-item{background:var(--rtc-bg-2);border:1.5px solid var(--rtc-border);border-radius:10px;padding:14px 16px;display:flex;align-items:flex-start;gap:10px;transition:border-color .15s,box-shadow .15s}
+    .sc-item:hover{border-color:#C00000;box-shadow:0 2px 12px rgba(192,0,0,.2)}
+    .sc-check{width:22px;height:22px;border-radius:50%;background:#C00000;color:#fff;font-size:.75rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-weight:900}
+    .sc-text{font-size:.86rem;color:var(--rtc-text);font-weight:500;line-height:1.4}
+    .svc-cta{display:inline-flex;align-items:center;gap:8px;background:#C00000;color:#fff;font-family:var(--rtc-font-head);font-weight:700;font-size:.88rem;padding:11px 22px;border-radius:8px;text-decoration:none;transition:all .18s;box-shadow:0 3px 12px rgba(192,0,0,.22)}
+    .svc-cta:hover{background:#990000;transform:translateY(-1px);color:#fff}
+
+    /* CTA banner */
+    .lp-cta{background:linear-gradient(135deg,#C00000,#8B0000);padding:56px 0;text-align:center}
+    .lp-cta h2{font-family:var(--rtc-font-head);font-weight:900;font-size:clamp(1.5rem,3vw,2.2rem);color:#fff;margin-bottom:10px}
+    .lp-cta p{color:rgba(255,255,255,.8);font-size:.95rem;margin-bottom:28px}
+    .lp-cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+    .lcb-w{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#C00000;font-family:var(--rtc-font-head);font-weight:800;font-size:1rem;padding:13px 28px;border-radius:10px;text-decoration:none;transition:all .18s}
+    .lcb-w:hover{background:#f0f0f0;transform:translateY(-1px)}
+    .lcb-o{display:inline-flex;align-items:center;gap:8px;border:2px solid rgba(255,255,255,.7);color:#fff;font-family:var(--rtc-font-head);font-weight:700;font-size:1rem;padding:11px 24px;border-radius:10px;text-decoration:none;transition:all .18s}
+    .lcb-o:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+  </style>
+</head>
+<body class="rw-page">
+
+  {% include 'components/rw_nav.html' %}
+
+  <!-- HERO -->
+  <div class="lp-hero">
+    <div class="rw-container">
+      <div class="rw-section-badge" style="margin-bottom:14px;display:inline-block;">Fachbetrieb Wagh&auml;usel</div>
+      <h1>Unsere <em>Leistungen</em></h1>
+      <p>Sieben Leistungsbereiche &ndash; alles aus einer Hand, fachgerecht und termingerecht.</p>
+    </div>
+  </div>
+
+  <!-- STICKY NAV -->
+  <nav class="jump-nav" aria-label="Leistungsnavigation">
+    <div class="jump-inner">
+      <a href="#klima" class="jump-a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="1" y="7" width="22" height="10" rx="2.5"/><path d="M5 12h14"/><circle cx="12" cy="12" r=".7" fill="currentColor" stroke="none"/></svg> Klimatechnik</a>
+      <a href="#elektro" class="jump-a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="9.5" cy="11" r="1.3" fill="currentColor" stroke="none"/><circle cx="14.5" cy="11" r="1.3" fill="currentColor" stroke="none"/><path d="M4 15h16"/></svg> Elektrotechnik</a>
+      <a href="#sicherheit" class="jump-a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/><path d="M12 2v2.5"/></svg> Brandmelde</a>
+      <a href="#video" class="jump-a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="1" y="8" width="14" height="8" rx="2"/><path d="M15 10.5l7-3.5v10l-7-3.5"/></svg> Video&uuml;berwachung</a>
+      <a href="#heizung" class="jump-a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 13v-2M10 13V9M14 13V9M18 13v-2"/></svg> Heizung &amp; Sanit&auml;r</a>
+      <a href="#sanierung" class="jump-a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9.5L12 3l9 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M9 20v-5h6v5"/></svg> Sanierung</a>
+      <a href="#kaelte" class="jump-a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/><circle cx="12" cy="12" r="2.5"/></svg> K&auml;ltetechnik</a>
+    </div>
+  </nav>
+
+  <!-- OVERVIEW -->
+  <div class="ov-wrap">
+    <div class="rw-container">
+      <div class="ov-title">Schnell&uuml;bersicht</div>
+      <div class="ov-sub">Klicken Sie auf einen Bereich &ndash; die Details klappen auf</div>
+      <div class="ov-grid">
+        <a href="#klima" class="ov-card">
+          <div class="ov-num">1</div>
+          <div class="ov-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" color="#C00000"><rect x="1" y="7" width="22" height="10" rx="2.5"/><path d="M5 12h14"/><circle cx="8" cy="12" r=".8" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r=".8" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r=".8" fill="currentColor" stroke="none"/><path d="M5 7V5.5A1.5 1.5 0 016.5 4h11A1.5 1.5 0 0119 5.5V7"/></svg></div>
+          <div class="ov-name">Klimatechnik &amp; Service</div>
+          <div class="ov-from">ab 100 &euro;</div>
+        </a>
+        <a href="#elektro" class="ov-card">
+          <div class="ov-num">2</div>
+          <div class="ov-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" color="#C00000"><circle cx="12" cy="12" r="10"/><circle cx="9.2" cy="10.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="14.8" cy="10.5" r="1.5" fill="currentColor" stroke="none"/><path d="M9.2 13.5v2.5M14.8 13.5v2.5"/><path d="M4 15h16"/></svg></div>
+          <div class="ov-name">Elektrotechnik &amp; Installation</div>
+          <div class="ov-from">ab 200 &euro;</div>
+        </a>
+        <a href="#sicherheit" class="ov-card">
+          <div class="ov-num">3</div>
+          <div class="ov-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" color="#C00000"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/><path d="M12 2v3"/></svg></div>
+          <div class="ov-name">Brandmelde- &amp; Alarmanlagen</div>
+          <div class="ov-from">ab 280 &euro;</div>
+        </a>
+        <a href="#video" class="ov-card">
+          <div class="ov-num">4</div>
+          <div class="ov-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" color="#C00000"><rect x="1" y="8" width="14" height="8" rx="2"/><path d="M15 10.5l7-3.5v10l-7-3.5"/><circle cx="8" cy="12" r="2.5"/><circle cx="8" cy="12" r=".8" fill="currentColor" stroke="none"/></svg></div>
+          <div class="ov-name">Video&uuml;berwachung &amp; Sicherheit</div>
+          <div class="ov-from">ab 750 &euro;</div>
+        </a>
+        <a href="#heizung" class="ov-card">
+          <div class="ov-num">5</div>
+          <div class="ov-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" color="#C00000"><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 13v-2M10 13V9M14 13V9M18 13v-2"/><path d="M5.5 9Q6.5 7.5 5.5 6M9.5 8Q10.5 6 9.5 4.5M14.5 8Q15.5 6 14.5 4.5M18.5 9Q19.5 7.5 18.5 6"/></svg></div>
+          <div class="ov-name">Heizung &amp; Sanit&auml;r</div>
+          <div class="ov-from">ab 150 &euro;</div>
+        </a>
+        <a href="#sanierung" class="ov-card">
+          <div class="ov-num">6</div>
+          <div class="ov-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" color="#C00000"><path d="M3 9.5L12 3l9 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M9 20v-5.5h6V20"/><rect x="14.5" y="4.5" width="3.5" height="2.5" rx=".5" stroke-width="1.3"/><path d="M16.25 7v3" stroke-width="1.3"/></svg></div>
+          <div class="ov-name">Sanierung &amp; Renovierung</div>
+          <div class="ov-from">ab 150 &euro;/10 m&sup2;</div>
+        </a>
+        <a href="#kaelte" class="ov-card">
+          <div class="ov-num">7</div>
+          <div class="ov-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" color="#C00000"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/><circle cx="12" cy="12" r="3"/><path d="M12 6l-1.3 1.8 1.3 1.8 1.3-1.8zM12 18l-1.3-1.8 1.3-1.8 1.3 1.8zM6 12l1.8-1.3 1.8 1.3-1.8 1.3zM18 12l-1.8-1.3-1.8 1.3 1.8 1.3z" stroke-width="1.2"/></svg></div>
+          <div class="ov-name">K&auml;lte- &amp; K&uuml;hltechnik</div>
+          <div class="ov-from">ab 280 &euro;</div>
+        </a>
+        <a href="/preisangebot/" class="ov-card" style="border-color:#C00000;background:rgba(192,0,0,.04);">
+          <div class="ov-num" style="background:#C00000;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 2v10M17 7l-5 5-5-5"/><path d="M20 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1v-5"/></svg>
+          </div>
+          <div class="ov-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C00000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 9h6M9 13h4"/><path d="M14 17l2-2 2 2" stroke-width="1.4"/></svg></div>
+          <div class="ov-name">Sofort-Angebot berechnen</div>
+          <div class="ov-from" style="color:#C00000;">in 60 Sekunden</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEISTUNGEN IM DETAIL (Accordion) -->
+  <section class="acc-sec">
+    <div class="rw-container">
+      <div class="acc-intro">
+        <h2>Alle Leistungen <em>im Detail</em></h2>
+        <p>Tippen Sie auf einen Bereich &ndash; alle Leistungen klappen auf.</p>
+      </div>
+      <div class="acc-wrap" data-reveal-stagger>
+
+        <!-- 1 KLIMA -->
+        <div class="acc-item open" id="klima">
+          <button class="acc-head" type="button" aria-expanded="true" aria-controls="accp-klima">
+            <span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="7" width="22" height="10" rx="2.5"/><path d="M5 12h14"/><circle cx="8" cy="12" r=".8" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r=".8" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r=".8" fill="currentColor" stroke="none"/><path d="M7 17l-2 3M12 17v3M17 17l2 3"/><path d="M5 7V5.5A1.5 1.5 0 016.5 4h11A1.5 1.5 0 0119 5.5V7"/></svg></span>
+            <span class="acc-htext">
+              <span class="acc-title">Klimatechnik &amp; Klimaanlagenservice</span>
+              <span class="acc-sub">Montage &middot; Wartung &middot; Reparatur &middot; <span class="acc-from">ab 100 &euro;</span></span>
+            </span>
+            <span class="acc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="acc-panel" id="accp-klima" role="region" aria-label="Klimatechnik">
+            <div class="acc-panel-inner">
+              <div class="acc-body">
+                <p class="acc-desc">Installation, Wartung und Reparatur von Split-Klimaanlagen, Mehrzonensystemen und zentralen Klimaanlagen &ndash; f&uuml;r optimale Raumtemperatur und Energieeffizienz.</p>
+                <div class="svc-checks">
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Montage und Inbetriebnahme neuer Klimaanlagen</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Jahreswartung und Filterwechsel</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">K&auml;ltemittelauff&uuml;llung und Dichtigkeitspr&uuml;fung</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Fehlerdiagnose und Reparatur</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Multi-Split-Systeme und Deckenkassetten</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Beratung und Planung f&uuml;r Neubau und Sanierung</div></div>
+                </div>
+                <a href="/anfrage/" class="svc-cta">Anfragen &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 ELEKTRO -->
+        <div class="acc-item" id="elektro">
+          <button class="acc-head" type="button" aria-expanded="false" aria-controls="accp-elektro">
+            <span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="9.2" cy="10.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="14.8" cy="10.5" r="1.5" fill="currentColor" stroke="none"/><path d="M9.2 13.5v2.5M14.8 13.5v2.5"/><path d="M4 15h16"/></svg></span>
+            <span class="acc-htext">
+              <span class="acc-title">Elektrotechnik &amp; Elektroinstallationen</span>
+              <span class="acc-sub">VDE-Installation &middot; Wallbox &middot; PV &middot; <span class="acc-from">ab 200 &euro;</span></span>
+            </span>
+            <span class="acc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="acc-panel" id="accp-elektro" role="region" aria-label="Elektrotechnik">
+            <div class="acc-panel-inner">
+              <div class="acc-body">
+                <p class="acc-desc">Professionelle Elektroinstallationen nach VDE-Norm f&uuml;r Wohnungen, H&auml;user und Gewerbeobjekte &ndash; f&uuml;r Neubau, Sanierung und Erweiterung.</p>
+                <div class="svc-checks">
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Elektroinstallationen im Neubau und Sanierung</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Modernisierung bestehender Anlagen</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Unterverteilungen und Sicherungsanlagen</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Lichtplanung und LED-Umr&uuml;stung</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Wallbox-Installation f&uuml;r E-Fahrzeuge</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Photovoltaik-Anschluss und Batteriepuffer</div></div>
+                </div>
+                <a href="/anfrage/" class="svc-cta">Anfragen &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 SICHERHEIT -->
+        <div class="acc-item" id="sicherheit">
+          <button class="acc-head" type="button" aria-expanded="false" aria-controls="accp-sicherheit">
+            <span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/><path d="M12 2v3"/><circle cx="12" cy="2.5" r=".5" fill="currentColor" stroke="none"/></svg></span>
+            <span class="acc-htext">
+              <span class="acc-title">Brandmelde- &amp; Alarmanlagen</span>
+              <span class="acc-sub">Brandmelde &middot; Einbruch &middot; Zutritt &middot; <span class="acc-from">ab 280 &euro;</span></span>
+            </span>
+            <span class="acc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="acc-panel" id="accp-sicherheit" role="region" aria-label="Brandmelde- und Alarmanlagen">
+            <div class="acc-panel-inner">
+              <div class="acc-body">
+                <p class="acc-desc">Planung, Installation und Wartung von Sicherheitssystemen nach aktuellen Normen &ndash; f&uuml;r Privatgeb&auml;ude, Gewerbe und &ouml;ffentliche Einrichtungen.</p>
+                <div class="svc-checks">
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Brandmeldeanlagen nach DIN 14675</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Einbruchmeldeanlagen und Alarmsysteme</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">IP-Video&uuml;berwachung innen und au&szlig;en</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Zutrittskontrollsysteme</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Rauchmelderwartung (gesetzliche Pflicht)</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Aufschaltung auf Notruf-Leitstellen</div></div>
+                </div>
+                <a href="/anfrage/" class="svc-cta">Anfragen &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 VIDEO -->
+        <div class="acc-item" id="video">
+          <button class="acc-head" type="button" aria-expanded="false" aria-controls="accp-video">
+            <span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="8" width="14" height="8" rx="2"/><path d="M15 10.5l7-3.5v10l-7-3.5"/><circle cx="8" cy="12" r="2.5"/><circle cx="8" cy="12" r=".8" fill="currentColor" stroke="none"/></svg></span>
+            <span class="acc-htext">
+              <span class="acc-title">Video&uuml;berwachung &amp; Sicherheitssysteme</span>
+              <span class="acc-sub">IP-Kameras &middot; NVR &middot; App-Zugriff &middot; <span class="acc-from">ab 750 &euro;</span></span>
+            </span>
+            <span class="acc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="acc-panel" id="accp-video" role="region" aria-label="Video&uuml;berwachung">
+            <div class="acc-panel-inner">
+              <div class="acc-body">
+                <p class="acc-desc">Moderne IP-Kamerasysteme und Sicherheitsl&ouml;sungen f&uuml;r Privatgeb&auml;ude und Gewerbeobjekte &ndash; diskret, zuverl&auml;ssig und normgerecht.</p>
+                <div class="svc-checks">
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">IP-Kamerasysteme au&szlig;en und innen</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Netzwerk-Videorekorder (NVR)</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Fernzugriff per Smartphone-App</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Zutrittskontrolle und T&uuml;rkommunikation</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Datenschutzkonforme Installation (DSGVO)</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Wartung und Erweiterung bestehender Systeme</div></div>
+                </div>
+                <a href="/anfrage/" class="svc-cta">Anfragen &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 HEIZUNG & SANITÄR -->
+        <div class="acc-item" id="heizung">
+          <button class="acc-head" type="button" aria-expanded="false" aria-controls="accp-heizung">
+            <span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 13v-2M10 13V9M14 13V9M18 13v-2"/><path d="M5.5 9Q6.5 7.5 5.5 6M9.5 8Q10.5 6 9.5 4.5M14.5 8Q15.5 6 14.5 4.5M18.5 9Q19.5 7.5 18.5 6"/></svg></span>
+            <span class="acc-htext">
+              <span class="acc-title">Heizungsinstallation &amp; Sanit&auml;r</span>
+              <span class="acc-sub">Heizung &middot; Bad &middot; W&auml;rmepumpe &middot; <span class="acc-from">ab 150 &euro;</span></span>
+            </span>
+            <span class="acc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="acc-panel" id="accp-heizung" role="region" aria-label="Heizung und Sanit&auml;r">
+            <div class="acc-panel-inner">
+              <div class="acc-body">
+                <p class="acc-desc">Von der Heizungsmodernisierung bis zur kompletten Badezimmersanierung &ndash; fachgerecht und normgerecht ausgef&uuml;hrt f&uuml;r Privat und Gewerbe.</p>
+                <div class="svc-checks">
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Gas-, &Ouml;l- und W&auml;rmepumpenheizungen</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Fu&szlig;bodenheizung: Einbau und Wartung</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Hydraulischer Abgleich und Energieoptimierung</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Badezimmerkomplettsanierung</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Rohrleitungsinstallation und Leckortung</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Trinkwasserhygiene nach DVGW</div></div>
+                </div>
+                <a href="/anfrage/" class="svc-cta">Anfragen &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 SANIERUNG -->
+        <div class="acc-item" id="sanierung">
+          <button class="acc-head" type="button" aria-expanded="false" aria-controls="accp-sanierung">
+            <span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M9 20v-5.5h6V20"/><rect x="14.5" y="4.5" width="3.5" height="2.5" rx=".5" stroke-width="1.3"/><path d="M16.25 7v3" stroke-width="1.3"/></svg></span>
+            <span class="acc-htext">
+              <span class="acc-title">Komplettsanierung &amp; Renovierung</span>
+              <span class="acc-sub">Komplett &middot; schl&uuml;sselfertig &middot; <span class="acc-from">ab 150 &euro;/10 m&sup2;</span></span>
+            </span>
+            <span class="acc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="acc-panel" id="accp-sanierung" role="region" aria-label="Sanierung und Renovierung">
+            <div class="acc-panel-inner">
+              <div class="acc-body">
+                <p class="acc-desc">Von der Einzelma&szlig;nahme bis zur vollst&auml;ndigen Modernisierung Ihrer Immobilie &ndash; alles aus einer Hand, schl&uuml;sselfertig &uuml;bergeben.</p>
+                <div class="svc-checks">
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Vollst&auml;ndige Wohnungs- und Haussanierung</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Bodenbelagsarbeiten (Fliesen, Parkett, Vinyl)</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Maler- und Tapezierarbeiten</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Trockenbau und Raumteilung</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Fassadeninstandsetzung</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Koordination aller Gewerke aus einer Hand</div></div>
+                </div>
+                <a href="/anfrage/" class="svc-cta">Anfragen &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7 KÄLTE -->
+        <div class="acc-item" id="kaelte">
+          <button class="acc-head" type="button" aria-expanded="false" aria-controls="accp-kaelte">
+            <span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/><circle cx="12" cy="12" r="3"/><path d="M12 6l-1.3 1.8 1.3 1.8 1.3-1.8zM12 18l-1.3-1.8 1.3-1.8 1.3 1.8zM6 12l1.8-1.3 1.8 1.3-1.8 1.3zM18 12l-1.8-1.3-1.8 1.3 1.8 1.3z" stroke-width="1.2"/></svg></span>
+            <span class="acc-htext">
+              <span class="acc-title">K&auml;lte- &amp; K&uuml;hltechnik</span>
+              <span class="acc-sub">K&uuml;hlzellen &middot; Gewerbe &middot; Notdienst &middot; <span class="acc-from">ab 280 &euro;</span></span>
+            </span>
+            <span class="acc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="acc-panel" id="accp-kaelte" role="region" aria-label="K&auml;lte- und K&uuml;hltechnik">
+            <div class="acc-panel-inner">
+              <div class="acc-body">
+                <p class="acc-desc">Professionelle K&auml;lte- und K&uuml;hlsysteme f&uuml;r Gastronomie, Lebensmittelhandel, Industrie und Gewerbe &ndash; Installation, Wartung und Notfallservice.</p>
+                <div class="svc-checks">
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">K&uuml;hl- und Tiefk&uuml;hlzellen f&uuml;r Gastronomie</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Gewerbetiefk&uuml;hlung und Serverraumk&uuml;hlung</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">K&auml;ltemittelmanagement (F-Gas-Verordnung)</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Wartung und Dichtigkeitspr&uuml;fung</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Notfallreparatur und Ersatzteildienst</div></div>
+                  <div class="sc-item"><div class="sc-check">&#10003;</div><div class="sc-text">Planung und Neuinstallation</div></div>
+                </div>
+                <a href="/anfrage/" class="svc-cta">Anfragen &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="lp-cta" data-reveal>
+    <div class="rw-container">
+      <h2>Leistung gefunden?</h2>
+      <p>Kostenlose Beratung &ndash; schnelle R&uuml;ckmeldung &ndash; faire Preise.</p>
+      <div class="lp-cta-btns">
+        <a href="/anfrage/" class="lcb-w">&#128203; Jetzt anfragen</a>
+        <a href="/preisangebot/" class="lcb-o">&#128200; Sofort-Angebot</a>
+        <a href="tel:+491727528254" class="lcb-o">&#128222; 0172 7528254</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  // Scrollspy für Jump-Nav
+  (function(){
+    var ids = ["klima","elektro","sicherheit","video","heizung","sanierung","kaelte"];
+    var links = {};
+    ids.forEach(function(id){ links[id] = document.querySelector('.jump-a[href="#'+id+'"]'); });
+    function update(){
+      var cur = ids[0];
+      ids.forEach(function(id){
+        var el = document.getElementById(id);
+        if(el && el.getBoundingClientRect().top <= 160) cur = id;
+      });
+      document.querySelectorAll(".jump-a").forEach(function(a){ a.classList.remove("cur"); });
+      if(links[cur]) links[cur].classList.add("cur");
+    }
+    window.addEventListener("scroll", update, {passive:true});
+    update();
+  })();
+
+  // Accordion: Leistungen auf-/zuklappen (Einzel-Öffnung = übersichtlich)
+  (function(){
+    var items = Array.prototype.slice.call(document.querySelectorAll('.acc-item'));
+    function setOpen(item, open){
+      item.classList.toggle('open', open);
+      var b = item.querySelector('.acc-head');
+      if(b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    items.forEach(function(item){
+      var head = item.querySelector('.acc-head');
+      head.addEventListener('click', function(){
+        var willOpen = !item.classList.contains('open');
+        items.forEach(function(o){ if(o !== item) setOpen(o, false); });
+        setOpen(item, willOpen);
+      });
+    });
+    function openById(id){
+      var item = document.getElementById(id);
+      if(item && item.classList.contains('acc-item')){
+        items.forEach(function(o){ if(o !== item) setOpen(o, false); });
+        setOpen(item, true);
+      }
+    }
+    // Jump-Nav + Schnellübersicht öffnen das passende Item
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click', function(){
+        var id = a.getAttribute('href').slice(1);
+        if(id) openById(id);
+      });
+    });
+    if(location.hash){ openById(location.hash.slice(1)); }
+  })();
+  </script>
+
+  {% include 'components/rw_footer.html' %}
+  {% include 'components/rw_js.html' %}
+
+</body>
+</html>

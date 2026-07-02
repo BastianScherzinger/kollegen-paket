@@ -1,0 +1,97 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Impressum &ndash; RTC-Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3e%3crect width='100' height='100' rx='14' fill='%23C00000'/%3e%3ctext y='.9em' font-size='52' font-family='Arial' font-weight='900' fill='white' x='6'%3eRTC%3c/text%3e%3c/svg%3e">
+  {% include 'components/rw_seo.html' with seo_noindex=True seo_title="Impressum - RTC-Service" seo_description="Impressum RTC-Service." seo_path="/impressum/" %}
+  <link rel="stylesheet" href="{% static 'css/rtc.css' %}">
+</head>
+<body class="rw-page">
+
+  {% include 'components/rw_nav.html' %}
+
+  <div class="rw-leistungen-hero">
+    <div class="rw-container">
+      <div class="rw-leistungen-hero-inner">
+        <div class="rw-breadcrumb">
+          <a href="/">Startseite</a>
+          <span class="rw-breadcrumb-sep">&rsaquo;</span>
+          <span>Impressum</span>
+        </div>
+        <div class="rw-section-badge" style="margin-bottom:16px;">Rechtliches</div>
+        <h1 class="rw-section-title" style="text-align:left;font-size:clamp(2rem,4vw,3rem);margin-bottom:14px;">Impressum</h1>
+        <p style="font-size:1rem;color:var(--rtc-text-2);max-width:600px;line-height:1.8;">Angaben gem&auml;&szlig; &sect; 5 TMG</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="rw-section" style="background:var(--rtc-bg);">
+    <div class="rw-container">
+      <div class="rw-legal-content">
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">Angaben gem&auml;&szlig; &sect; 5 TMG</h2>
+          <p>
+            <strong>RTC-Service</strong><br>
+            Inhaber: <strong>Reik Schwarzjirg</strong><br>
+            Veilchenstra&szlig;e 22<br>
+            68753 Wagh&auml;usel<br>
+            Deutschland
+          </p>
+        </div>
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">Kontakt</h2>
+          <p>
+            Telefon: <a href="tel:+491727528254" style="color:var(--rtc-primary);">0172 7528254</a><br>
+            E-Mail: <a href="mailto:info@rtc-service.com" style="color:var(--rtc-primary);">info@rtc-service.com</a>
+          </p>
+        </div>
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">Steuernummer</h2>
+          <p>Steuernummer: <strong>30435/25945</strong></p>
+        </div>
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">Verantwortlich f&uuml;r den Inhalt nach &sect; 55 Abs. 2 RStV</h2>
+          <p>
+            Reik Schwarzjirg<br>
+            Veilchenstra&szlig;e 22<br>
+            68753 Wagh&auml;usel
+          </p>
+        </div>
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">Streitschlichtung</h2>
+          <p>
+            Die Europ&auml;ische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:
+            <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener" style="color:var(--rtc-primary);">https://ec.europa.eu/consumers/odr/</a>
+          </p>
+          <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+        </div>
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">Haftung f&uuml;r Inhalte</h2>
+          <p>Als Diensteanbieter sind wir gem&auml;&szlig; &sect; 7 Abs. 1 TMG f&uuml;r eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach &sect;&sect; 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, &uuml;bermittelte oder gespeicherte fremde Informationen zu &uuml;berwachen.</p>
+        </div>
+
+        <div class="rw-legal-block">
+          <h2 class="rw-legal-h2">Urheberrecht</h2>
+          <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Downloads und Kopien dieser Seite sind nur f&uuml;r den privaten, nicht kommerziellen Gebrauch gestattet.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  {% include 'components/rw_footer.html' %}
+  {% include 'components/rw_js.html' %}
+
+</body>
+</html>

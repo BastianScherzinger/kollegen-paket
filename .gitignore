@@ -1,0 +1,32 @@
+# ── Python ───────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# ── Virtual Environments ─────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── Secrets – niemals committen! ─────────
+.env
+*.env
+!.env.example
+
+# ── Django ───────────────────────────────
+*.log
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+media/
+logs/
+
+# ── IDE / OS ─────────────────────────────
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ── Claude Code ──────────────────────────
+.claude/
